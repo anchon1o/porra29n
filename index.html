@@ -413,8 +413,23 @@ const HEMI_POS = (() => {
   pos.sort((p, q) => q.a - p.a || (Math.hypot(p.x, p.y) - Math.hypot(q.x, q.y)));
   return pos;
 })();
+// partidos grandes en cuña; os pequenos seguidos agrúpanse nunha cuña común e repártense por filas (bloques compactos)
+function hemiCols(c){
+  const cols = new Array(HEMI_POS.length); let pos = 0, cluster = [];
+  const flush = () => {
+    if (!cluster.length) return;
+    const tot = cluster.reduce((a, p) => a + p.n, 0);
+    const idx = Array.from({length: tot}, (_, i) => pos + i).sort((i, j) => { const ri = Math.hypot(HEMI_POS[i].x, HEMI_POS[i].y), rj = Math.hypot(HEMI_POS[j].x, HEMI_POS[j].y); return Math.abs(ri - rj) > 1e-6 ? rj - ri : HEMI_POS[j].a - HEMI_POS[i].a; });
+    let q = 0; cluster.forEach(p => { for (let i = 0; i < p.n; i++) cols[idx[q++]] = P[p.k].c; });
+    pos += tot; cluster = [];
+  };
+  HEMI_ORDER.forEach(k => { const n = Math.max(0, +c[k] || 0); if (!n) return;
+    if (n < 20) cluster.push({k, n}); else { flush(); for (let i = 0; i < n; i++) cols[pos++] = P[k].c; } });
+  flush();
+  return cols;
+}
 function hemiSVG(c){
-  const cols = []; HEMI_ORDER.forEach(k => { const n = Math.max(0, +c[k] || 0); for (let i = 0; i < n; i++) cols.push(P[k].c); });
+  const cols = hemiCols(c);
   const dots = HEMI_POS.map((p, i) => `<circle cx="${p.x.toFixed(3)}" cy="${p.y.toFixed(3)}" r="0.027" fill="${cols[i] || '#2a3a75'}"/>`).join('');
   return `<svg class="hemi" viewBox="-1.06 -1.06 2.12 1.12">${dots}<text x="0" y="-0.06" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, system-ui, sans-serif" font-weight="800" font-size="0.2" fill="#eef2ff">${sum(c)}</text></svg>`;
 }
