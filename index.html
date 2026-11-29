@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Porra 29N</title>
 <meta name="theme-color" content="#0b1430">
+<meta name="description" content="Fai a túa porra das eleccións xerais do 29N: Congreso, a túa comunidade e participación. Pecha ás 19:00!">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Porra 29N">
+<meta property="og:url" content="https://porra29n.vercel.app/">
+<meta property="og:title" content="🗳️ Porra 29N · Eleccións xerais">
+<meta property="og:description" content="Fai a túa porra: Congreso, a túa comunidade e participación. Pecha ás 19:00 e o ranking vai en directo!">
+<meta property="og:image" content="https://porra29n.vercel.app/og.jpg">
+<meta property="og:image:secure_url" content="https://porra29n.vercel.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Urna e hemiciclo · Porra 29N">
+<meta property="og:locale" content="gl_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🗳️ Porra 29N · Eleccións xerais">
+<meta name="twitter:description" content="Fai a túa porra: Congreso, a túa comunidade e participación.">
+<meta name="twitter:image" content="https://porra29n.vercel.app/og.jpg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
@@ -136,6 +155,12 @@ footer button{border:0;background:none;color:var(--mut);font-size:18px}
 .intro .ilangs svg{width:58px;height:39px;border-radius:6px;display:block;box-shadow:0 0 0 1px #ffffff22}
 .intro .ilangs button:active{transform:scale(.92)}
 .intro .iurl{font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.08em;color:var(--mut)}
+.sharebox{background:linear-gradient(135deg,#1b2a5c,#141f47);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;text-align:center}
+.sharebox .sh-t{font-weight:700;font-size:16px;margin-bottom:10px}
+.shbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.shb{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:11px 14px;font-weight:700;font-size:15px;text-decoration:none;color:#fff;background:var(--card2);border:1px solid var(--line)}
+.shb.wa{background:#25d366;color:#0b2414;border-color:#25d366}
+.shb svg{width:20px;height:20px;flex:none}
 </style>
 </head>
 <body>
@@ -251,7 +276,7 @@ const EMOJIS = ['🦊','🐙','🦉','🐸','🐼','🦄','🐔','🐷','🐮','
 
 /* ========= I18N ========= */
 const T = {
-gl:{new_q:'Hai preguntas novas na porra! Bótalle un ollo a <b>A miña porra</b>, contéstaas e toca <b>Actualizar</b> antes do peche.',barato_q:'Escano máis barato: que partido necesita menos votos por escano?',vg_q:'Votos do partido máis votado',vg_help:'En millóns, cun decimal (ex.: 7,9)',pod_q:'Podio en votos',pod_help:'Só hai un escano: aposta tamén quen queda 1.º, 2.º e 3.º en votos (10 puntos cada posto; o escano vale 30).',m_pod:'o podio',misplaced:'Escanos mal colocados',bonus_exact:'bonus por partido clavado',co_q:'Que partidos sumarán a maioría de goberno? (escolle varios)',co_sum:'Coas túas cifras suman',co_spare:'sobra algún partido',caro_q:'Escano máis caro: que partido necesita máis votos por escano?',minp_q:'Circunscrición con MENOS participación',maxp_q:'Circunscrición con MÁIS participación',choose:'— Escoller —',ca_strict:'Só aparecen as candidaturas que se presentan de verdade en cada circunscrición.',sub:'Eleccións xerais · 29 de novembro',tab_mine:'A miña porra',tab_rank:'Ranking',tab_rules:'Puntos',closes_in:'Pecha en',closed:'Porra pechada',live:'EN DIRECTO',final:'RESULTADO FINAL',open:'ABERTA',counted:'escrutado',
+gl:{share_invite:'Pásalle a porra á túa xente',copy_link:'Copiar ligazón',more:'Máis',share_msg:'🗳️ Fai a túa porra das xerais do 29N! Congreso, a túa comunidade e participación. Pecha ás {h} e o ranking vai en directo.',new_q:'Hai preguntas novas na porra! Bótalle un ollo a <b>A miña porra</b>, contéstaas e toca <b>Actualizar</b> antes do peche.',barato_q:'Escano máis barato: que partido necesita menos votos por escano?',vg_q:'Votos do partido máis votado',vg_help:'En millóns, cun decimal (ex.: 7,9)',pod_q:'Podio en votos',pod_help:'Só hai un escano: aposta tamén quen queda 1.º, 2.º e 3.º en votos (10 puntos cada posto; o escano vale 30).',m_pod:'o podio',misplaced:'Escanos mal colocados',bonus_exact:'bonus por partido clavado',co_q:'Que partidos sumarán a maioría de goberno? (escolle varios)',co_sum:'Coas túas cifras suman',co_spare:'sobra algún partido',caro_q:'Escano máis caro: que partido necesita máis votos por escano?',minp_q:'Circunscrición con MENOS participación',maxp_q:'Circunscrición con MÁIS participación',choose:'— Escoller —',ca_strict:'Só aparecen as candidaturas que se presentan de verdade en cada circunscrición.',sub:'Eleccións xerais · 29 de novembro',tab_mine:'A miña porra',tab_rank:'Ranking',tab_rules:'Puntos',closes_in:'Pecha en',closed:'Porra pechada',live:'EN DIRECTO',final:'RESULTADO FINAL',open:'ABERTA',counted:'escrutado',
 s_you:'Quen es?',name_ph:'O teu nome',pick:'Toca para escoller o teu emoji',pick_t:'Escolle o teu emoji',
 s_cong:'Congreso · 350',cong_help:'Reparte os 350 escanos. Toca 🃏 nun partido: se o clavas, +20.',others:'Outros',
 s_ca:'A túa comunidade',ca_help:'Escolle a túa comunidade e reparte os seus escanos provincia a provincia. Todas valen o mesmo.',
@@ -264,7 +289,7 @@ players:'xogando',hidden:'As porras vense ao pechar 🤫',nobody:'Aínda non xog
 real:'Real',bet:'Porra',pts:'pts',sec_cong:'Congreso',sec_ca:'Comunidade',sec_q:'Preguntas',sec_part:'Participación',share:'Compartir',share_text:'Xoga á porra do 29N 🗳️',copied:'Ligazón copiada',
 leader:'Líder',last:'Farolillo vermello',nailed:'Clavada!',pleno:'Pleno!',admin:'Panel de resultados',enter:'Entrar',publish:'Publicar resultados',state:'Estado',st_aberta:'Aberta',st_directo:'En directo',st_final:'Final',deadline:'Peche das porras',savedl:'Gardar peche',del:'Borrar',sure:'Seguro?',pin_bad:'PIN incorrecto',published:'Resultados publicados',ca_used:'Comunidades en xogo',
 r_title:'Como se puntúa',r1:'<b>Congreso</b>: partes de 120 puntos e perdes 1,5 por cada escano que colocas mal, sexa no partido que sexa (un escano é un escano). Ademais, +5 por cada partido con escano que clavas, e +20 se ese partido é o teu comodín 🃏. Os partidos que quedan sen escano non dan puntos de agasallo.',r2:'<b>A túa comunidade</b>: vale o mesmo en toda España. Levas 50 puntos menos o que fallas, medido en proporción ao tamaño de cada provincia (fallar un escano en Soria pesa o mesmo que fallar uns poucos en Madrid), e +10 se clavas todas as provincias.',r3:'<b>Preguntas</b>: partido máis votado 20 · coalición de goberno 30 se suma 176 e non sobra ningún partido (15 se suma pero sobra algún) · escano máis caro 15 · escano máis barato 15 · votos do partido máis votado ata 25 (20 menos 25 por cada millón de erro, +5 se clavas a décima) · circunscrición con menos participación 15 · e con máis participación 15.',r4:'<b>Participación</b>: 50 puntos menos 15 por cada punto de erro. Clavala ao centésimo: +10.',r5:'<b>Desempate</b>: quen máis se achegue á participación.',r6:'A porra pecha ás {h}, despois do avance de participación das 18:00. Ata entón podes cambiala e ninguén ve as dos demais. Despois o ranking móvese <b>en directo</b> co escrutinio.',max:'Máximo',editme:'Toca unha fila para ver o detalle'},
-es:{new_q:'¡Hay preguntas nuevas en la porra! Mira <b>Mi porra</b>, contéstalas y toca <b>Actualizar</b> antes del cierre.',barato_q:'Escaño más barato: ¿qué partido necesita menos votos por escaño?',vg_q:'Votos del partido más votado',vg_help:'En millones, con un decimal (ej.: 7,9)',pod_q:'Podio en votos',pod_help:'Solo hay un escaño: apuesta también quién queda 1.º, 2.º y 3.º en votos (10 puntos cada puesto; el escaño vale 30).',m_pod:'el podio',misplaced:'Escaños mal colocados',bonus_exact:'bonus por partido clavado',co_q:'¿Qué partidos sumarán la mayoría de gobierno? (elige varios)',co_sum:'Con tus cifras suman',co_spare:'sobra algún partido',caro_q:'Escaño más caro: ¿qué partido necesita más votos por escaño?',minp_q:'Circunscripción con MENOS participación',maxp_q:'Circunscripción con MÁS participación',choose:'— Elegir —',ca_strict:'Solo aparecen las candidaturas que se presentan de verdad en cada circunscripción.',sub:'Elecciones generales · 29 de noviembre',tab_mine:'Mi porra',tab_rank:'Ranking',tab_rules:'Puntos',closes_in:'Cierra en',closed:'Porra cerrada',live:'EN DIRECTO',final:'RESULTADO FINAL',open:'ABIERTA',counted:'escrutado',
+es:{share_invite:'Pásale la porra a tu gente',copy_link:'Copiar enlace',more:'Más',share_msg:'🗳️ ¡Haz tu porra de las generales del 29N! Congreso, tu comunidad y participación. Cierra a las {h} y el ranking va en directo.',new_q:'¡Hay preguntas nuevas en la porra! Mira <b>Mi porra</b>, contéstalas y toca <b>Actualizar</b> antes del cierre.',barato_q:'Escaño más barato: ¿qué partido necesita menos votos por escaño?',vg_q:'Votos del partido más votado',vg_help:'En millones, con un decimal (ej.: 7,9)',pod_q:'Podio en votos',pod_help:'Solo hay un escaño: apuesta también quién queda 1.º, 2.º y 3.º en votos (10 puntos cada puesto; el escaño vale 30).',m_pod:'el podio',misplaced:'Escaños mal colocados',bonus_exact:'bonus por partido clavado',co_q:'¿Qué partidos sumarán la mayoría de gobierno? (elige varios)',co_sum:'Con tus cifras suman',co_spare:'sobra algún partido',caro_q:'Escaño más caro: ¿qué partido necesita más votos por escaño?',minp_q:'Circunscripción con MENOS participación',maxp_q:'Circunscripción con MÁS participación',choose:'— Elegir —',ca_strict:'Solo aparecen las candidaturas que se presentan de verdad en cada circunscripción.',sub:'Elecciones generales · 29 de noviembre',tab_mine:'Mi porra',tab_rank:'Ranking',tab_rules:'Puntos',closes_in:'Cierra en',closed:'Porra cerrada',live:'EN DIRECTO',final:'RESULTADO FINAL',open:'ABIERTA',counted:'escrutado',
 s_you:'¿Quién eres?',name_ph:'Tu nombre',pick:'Toca para elegir tu emoji',pick_t:'Elige tu emoji',
 s_cong:'Congreso · 350',cong_help:'Reparte los 350 escaños. Toca 🃏 en un partido: si lo clavas, +20.',others:'Otros',
 s_ca:'Tu comunidad',ca_help:'Elige tu comunidad y reparte sus escaños provincia a provincia. Todas valen lo mismo.',
@@ -277,7 +302,7 @@ players:'jugando',hidden:'Las porras se ven al cerrar 🤫',nobody:'Todavía no 
 real:'Real',bet:'Porra',pts:'pts',sec_cong:'Congreso',sec_ca:'Comunidad',sec_q:'Preguntas',sec_part:'Participación',share:'Compartir',share_text:'Juega a la porra del 29N 🗳️',copied:'Enlace copiado',
 leader:'Líder',last:'Farolillo rojo',nailed:'¡Clavada!',pleno:'¡Pleno!',admin:'Panel de resultados',enter:'Entrar',publish:'Publicar resultados',state:'Estado',st_aberta:'Abierta',st_directo:'En directo',st_final:'Final',deadline:'Cierre de las porras',savedl:'Guardar cierre',del:'Borrar',sure:'¿Seguro?',pin_bad:'PIN incorrecto',published:'Resultados publicados',ca_used:'Comunidades en juego',
 r_title:'Cómo se puntúa',r1:'<b>Congreso</b>: partes de 120 puntos y pierdes 1,5 por cada escaño que colocas mal, sea del partido que sea (un escaño es un escaño). Además, +5 por cada partido con escaño que clavas, y +20 si ese partido es tu comodín 🃏. Los partidos que se quedan sin escaño no dan puntos de regalo.',r2:'<b>Tu comunidad</b>: vale lo mismo en toda España. Te llevas 50 puntos menos lo que falles, medido en proporción al tamaño de cada provincia (fallar un escaño en Soria pesa lo mismo que fallar unos pocos en Madrid), y +10 si clavas todas las provincias.',r3:'<b>Preguntas</b>: partido más votado 20 · coalición de gobierno 30 si suma 176 y no sobra ningún partido (15 si suma pero sobra alguno) · escaño más caro 15 · escaño más barato 15 · votos del partido más votado hasta 25 (20 menos 25 por cada millón de error, +5 si clavas la décima) · circunscripción con menos participación 15 · y con más participación 15.',r4:'<b>Participación</b>: 50 puntos menos 15 por cada punto de error. Clavarla al centésimo: +10.',r5:'<b>Desempate</b>: quien más se acerque a la participación.',r6:'La porra cierra a las {h}, después del avance de participación de las 18:00. Hasta entonces puedes cambiarla y nadie ve las de los demás. Luego el ranking se mueve <b>en directo</b> con el escrutinio.',max:'Máximo',editme:'Toca una fila para ver el detalle'},
-ca:{new_q:'Hi ha preguntes noves a la porra! Mira <b>La meva porra</b>, respon-les i toca <b>Actualitzar</b> abans del tancament.',barato_q:'Escó més barat: quin partit necessita menys vots per escó?',vg_q:'Vots del partit més votat',vg_help:'En milions, amb un decimal (ex.: 7,9)',pod_q:'Podi en vots',pod_help:'Només hi ha un escó: aposta també qui queda 1r, 2n i 3r en vots (10 punts cada posició; l\'escó val 30).',m_pod:'el podi',misplaced:'Escons mal col·locats',bonus_exact:'bonus per partit encertat',co_q:'Quins partits sumaran la majoria de govern? (tria\'n diversos)',co_sum:'Amb les teves xifres sumen',co_spare:'hi sobra algun partit',caro_q:'Escó més car: quin partit necessita més vots per escó?',minp_q:'Circumscripció amb MENYS participació',maxp_q:'Circumscripció amb MÉS participació',choose:'— Triar —',ca_strict:'Només hi surten les candidatures que es presenten de debò a cada circumscripció.',sub:'Eleccions generals · 29 de novembre',tab_mine:'La meva porra',tab_rank:'Rànquing',tab_rules:'Punts',closes_in:'Tanca en',closed:'Porra tancada',live:'EN DIRECTE',final:'RESULTAT FINAL',open:'OBERTA',counted:'escrutat',
+ca:{share_invite:'Passa la porra a la teva gent',copy_link:'Copiar l\'enllaç',more:'Més',share_msg:'🗳️ Fes la teva porra de les generals del 29N! Congrés, la teva comunitat i participació. Tanca a les {h} i el rànquing va en directe.',new_q:'Hi ha preguntes noves a la porra! Mira <b>La meva porra</b>, respon-les i toca <b>Actualitzar</b> abans del tancament.',barato_q:'Escó més barat: quin partit necessita menys vots per escó?',vg_q:'Vots del partit més votat',vg_help:'En milions, amb un decimal (ex.: 7,9)',pod_q:'Podi en vots',pod_help:'Només hi ha un escó: aposta també qui queda 1r, 2n i 3r en vots (10 punts cada posició; l\'escó val 30).',m_pod:'el podi',misplaced:'Escons mal col·locats',bonus_exact:'bonus per partit encertat',co_q:'Quins partits sumaran la majoria de govern? (tria\'n diversos)',co_sum:'Amb les teves xifres sumen',co_spare:'hi sobra algun partit',caro_q:'Escó més car: quin partit necessita més vots per escó?',minp_q:'Circumscripció amb MENYS participació',maxp_q:'Circumscripció amb MÉS participació',choose:'— Triar —',ca_strict:'Només hi surten les candidatures que es presenten de debò a cada circumscripció.',sub:'Eleccions generals · 29 de novembre',tab_mine:'La meva porra',tab_rank:'Rànquing',tab_rules:'Punts',closes_in:'Tanca en',closed:'Porra tancada',live:'EN DIRECTE',final:'RESULTAT FINAL',open:'OBERTA',counted:'escrutat',
 s_you:'Qui ets?',name_ph:'El teu nom',pick:'Toca per triar el teu emoji',pick_t:'Tria el teu emoji',
 s_cong:'Congrés · 350',cong_help:'Reparteix els 350 escons. Toca 🃏 en un partit: si l\'encertes, +20.',others:'Altres',
 s_ca:'La teva comunitat',ca_help:'Tria la teva comunitat i reparteix-ne els escons província a província. Totes valen el mateix.',
@@ -290,7 +315,7 @@ players:'jugant',hidden:'Les porres es veuen en tancar 🤫',nobody:'Encara no h
 real:'Real',bet:'Porra',pts:'pts',sec_cong:'Congrés',sec_ca:'Comunitat',sec_q:'Preguntes',sec_part:'Participació',share:'Compartir',share_text:'Juga a la porra del 29N 🗳️',copied:'Enllaç copiat',
 leader:'Líder',last:'Fanalet vermell',nailed:'Clavada!',pleno:'Ple!',admin:'Tauler de resultats',enter:'Entrar',publish:'Publicar resultats',state:'Estat',st_aberta:'Oberta',st_directo:'En directe',st_final:'Final',deadline:'Tancament de les porres',savedl:'Desar tancament',del:'Esborrar',sure:'Segur?',pin_bad:'PIN incorrecte',published:'Resultats publicats',ca_used:'Comunitats en joc',
 r_title:'Com es puntua',r1:'<b>Congrés</b>: comences amb 120 punts i en perds 1,5 per cada escó mal col·locat, sigui del partit que sigui (un escó és un escó). A més, +5 per cada partit amb escó que encertes, i +20 si és el teu comodí 🃏. Els partits que es queden sense escó no regalen punts.',r2:'<b>La teva comunitat</b>: val el mateix a tot Espanya. T\'endús 50 punts menys el que falles, mesurat en proporció a la mida de cada província (fallar un escó a Sòria pesa el mateix que fallar-ne uns quants a Madrid), i +10 si encertes totes les províncies.',r3:'<b>Preguntes</b>: partit més votat 20 · coalició de govern 30 si suma 176 i no hi sobra cap partit (15 si suma però en sobra algun) · escó més car 15 · escó més barat 15 · vots del partit més votat fins a 25 (20 menys 25 per cada milió d\'error, +5 si encertes la dècima) · circumscripció amb menys participació 15 · i amb més participació 15.',r4:'<b>Participació</b>: 50 punts menys 15 per cada punt d\'error. Clavar-la al centèsim: +10.',r5:'<b>Desempat</b>: qui s\'acosti més a la participació.',r6:'La porra tanca a les {h}, després de l\'avanç de participació de les 18:00. Fins aleshores la pots canviar i ningú veu les dels altres. Després el rànquing es mou <b>en directe</b> amb l\'escrutini.',max:'Màxim',editme:'Toca una fila per veure el detall'},
-eu:{new_q:'Galdera berriak daude porran! Begiratu <b>Nire porra</b>, erantzun eta sakatu <b>Eguneratu</b> itxi aurretik.',barato_q:'Eserleku merkeena: zein alderdik behar ditu boto gutxien eserleku bakoitzeko?',vg_q:'Alderdi bozkatuenaren botoak',vg_help:'Milioitan, hamartar batekin (adib.: 7,9)',pod_q:'Podioa botoetan',pod_help:'Eserleku bakarra dago: asmatu nor geratzen den 1., 2. eta 3. botoetan (10 puntu postu bakoitzeko; eserlekuak 30 balio ditu).',m_pod:'podioa',misplaced:'Gaizki kokatutako eserlekuak',bonus_exact:'asmatutako alderdien bonusa',co_q:'Zein alderdik osatuko dute gobernu-gehiengoa? (aukeratu batzuk)',co_sum:'Zure zenbakiekin',co_spare:'alderdiren bat soberan',caro_q:'Eserleku garestiena: zein alderdik behar ditu boto gehien eserleku bakoitzeko?',minp_q:'Parte-hartze TXIKIENA duen barrutia',maxp_q:'Parte-hartze HANDIENA duen barrutia',choose:'— Aukeratu —',ca_strict:'Barruti bakoitzean benetan aurkezten diren hautagaitzak baino ez dira agertzen.',sub:'Hauteskunde orokorrak · azaroaren 29a',tab_mine:'Nire porra',tab_rank:'Sailkapena',tab_rules:'Puntuak',closes_in:'Ixteko',closed:'Porra itxita',live:'ZUZENEAN',final:'AZKEN EMAITZA',open:'IREKITA',counted:'zenbatuta',
+eu:{share_invite:'Pasatu porra zure jendeari',copy_link:'Esteka kopiatu',more:'Gehiago',share_msg:'🗳️ Egin zure porra 29N-ko hauteskunde orokorretarako! Kongresua, zure erkidegoa eta parte-hartzea. {h}etan ixten da eta sailkapena zuzenean doa.',new_q:'Galdera berriak daude porran! Begiratu <b>Nire porra</b>, erantzun eta sakatu <b>Eguneratu</b> itxi aurretik.',barato_q:'Eserleku merkeena: zein alderdik behar ditu boto gutxien eserleku bakoitzeko?',vg_q:'Alderdi bozkatuenaren botoak',vg_help:'Milioitan, hamartar batekin (adib.: 7,9)',pod_q:'Podioa botoetan',pod_help:'Eserleku bakarra dago: asmatu nor geratzen den 1., 2. eta 3. botoetan (10 puntu postu bakoitzeko; eserlekuak 30 balio ditu).',m_pod:'podioa',misplaced:'Gaizki kokatutako eserlekuak',bonus_exact:'asmatutako alderdien bonusa',co_q:'Zein alderdik osatuko dute gobernu-gehiengoa? (aukeratu batzuk)',co_sum:'Zure zenbakiekin',co_spare:'alderdiren bat soberan',caro_q:'Eserleku garestiena: zein alderdik behar ditu boto gehien eserleku bakoitzeko?',minp_q:'Parte-hartze TXIKIENA duen barrutia',maxp_q:'Parte-hartze HANDIENA duen barrutia',choose:'— Aukeratu —',ca_strict:'Barruti bakoitzean benetan aurkezten diren hautagaitzak baino ez dira agertzen.',sub:'Hauteskunde orokorrak · azaroaren 29a',tab_mine:'Nire porra',tab_rank:'Sailkapena',tab_rules:'Puntuak',closes_in:'Ixteko',closed:'Porra itxita',live:'ZUZENEAN',final:'AZKEN EMAITZA',open:'IREKITA',counted:'zenbatuta',
 s_you:'Nor zara?',name_ph:'Zure izena',pick:'Sakatu zure emojia aukeratzeko',pick_t:'Aukeratu zure emojia',
 s_cong:'Kongresua · 350',cong_help:'Banatu 350 eserlekuak. Sakatu 🃏 alderdi batean: asmatuz gero, +20.',others:'Besteak',
 s_ca:'Zure erkidegoa',ca_help:'Aukeratu zure erkidegoa eta banatu bere eserlekuak probintziaz probintzia. Guztiek balio berdina dute.',
@@ -539,9 +564,8 @@ function renderMine(){
   <div class="card"><h2>🎯 ${t('s_part')}</h2><div class="help">${t('part_help')}</div>
    <div class="note" id="avances">${avancesHTML()}</div>
    <div class="nrow"><label>${t('sec_part')} (%)</label><input class="txt nin" inputmode="decimal" placeholder="00,00" data-t="me" data-n="part" value="${esc(pred.part)}"></div></div>
-  <div style="text-align:center"><button class="small" id="sharebtn">📤 ${t('share')}</button></div></div>`;
+  ${shareHTML()}</div>`;
   refreshSums('me');
-  $('#sharebtn').onclick = share;
 }
 async function share(){
   const url = location.href.split('#')[0].split('?')[0];
@@ -623,7 +647,7 @@ function averagePred(list){
 const SEGC = {c:'#1d84ce', ca:'#7cc4ec', q:'#ffd23f', part:'#c2187a'};
 function renderRank(){
   const res = state.resultados, closed = isClosed(), live = closed && hasResults(res);
-  if (!entries.length) { $('#main').innerHTML = `<div class="card"><p>${t('nobody')}</p><button class="small" id="sharebtn">📤 ${t('share')}</button></div>`; $('#sharebtn').onclick = share; return; }
+  if (!entries.length) { $('#main').innerHTML = `<div class="card"><p>${t('nobody')}</p></div>${shareHTML()}`; return; }
   let h = '';
   const firstRects = {}; document.querySelectorAll('.rrow').forEach(el => firstRects[el.dataset.id] = el.getBoundingClientRect().top);
   if (!live) {
@@ -634,8 +658,8 @@ function renderRank(){
       const ca = e.prediccion ? CA(e.prediccion.ca).n : '';
       return `<li class="rrow ${me && me.id === e.id ? 'me' : ''}" data-id="${e.id}"><div class="rpos">${i + 1}</div><div class="remo">${esc(e.emoji)}</div>
         <div class="rmid"><div class="rname">${esc(e.nome)}</div><div class="rtags">✅ ${t('ready')}${ca ? ' · 📍 ' + ca : ''}</div></div><div class="rpts">0<small>${t('pts')}</small></div></li>`;
-    }).join('') + `</ul><div style="text-align:center"><button class="small" id="sharebtn">📤 ${t('share')}</button></div>`;
-    $('#main').innerHTML = h; $('#sharebtn').onclick = share;
+    }).join('') + `</ul>${shareHTML()}`;
+    $('#main').innerHTML = h;
     document.querySelectorAll('.rrow').forEach(el => { const e = entries.find(x => x.id === el.dataset.id); if (e && e.prediccion) el.onclick = () => detail(Object.assign(scoreOne(fixPred(e.prediccion), {}), {e, p: fixPred(e.prediccion)})); });
     return;
   }
@@ -658,7 +682,7 @@ function renderRank(){
         <div class="rbar"><i style="width:${w(s.c)};background:${SEGC.c}"></i><i style="width:${w(s.ca)};background:${SEGC.ca}"></i><i style="width:${w(s.q)};background:${SEGC.q}"></i><i style="width:${w(s.part)};background:${SEGC.part}"></i></div>
         <div class="rtags">${tags.join(' · ')}</div></div>
       <div class="rpts">${fmtP(s.total)}<small>${t('pts')}</small></div></li>`;
-  }).join('') + `</ul><p class="help" style="text-align:center">${t('editme')}</p>`;
+  }).join('') + `</ul><p class="help" style="text-align:center">${t('editme')}</p>${shareHTML()}`;
   $('#main').innerHTML = h;
   document.querySelectorAll('.rrow').forEach(el => {
     el.onclick = () => detail(S.find(s => s.e.id === el.dataset.id));
@@ -775,6 +799,23 @@ function confetti(){
   let f = 0; (function step(){ x.clearRect(0, 0, c.width, c.height); bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .5; x.fillStyle = b.c; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 7); x.fill(); }); if (++f < 90) requestAnimationFrame(step); else c.remove(); })();
 }
 
+
+
+/* ========= COMPARTIR ========= */
+const SITE = /^https?:/.test(location.protocol) && location.host ? location.origin + '/' : 'https://porra29n.vercel.app/';
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+const shareMsg = () => t('share_msg').replace('{h}', hora()) + ' 👉 ' + SITE;
+function shareHTML(){
+  return `<div class="sharebox"><div class="sh-t">📣 ${t('share_invite')}</div><div class="shbtns">
+    <a class="shb wa" href="https://wa.me/?text=${encodeURIComponent(shareMsg())}" target="_blank" rel="noopener">${WA_ICON} WhatsApp</a>
+    <button class="shb" data-share="copy">🔗 ${t('copy_link')}</button>
+    ${navigator.share ? `<button class="shb" data-share="native">📤 ${t('more')}</button>` : ''}</div></div>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-share]'); if (!b) return;
+  if (b.dataset.share === 'copy') { try { await navigator.clipboard.writeText(SITE); toast('✅ ' + t('copied')); } catch { prompt('', SITE); } }
+  else { try { await navigator.share({title: 'Porra 29N', text: t('share_msg').replace('{h}', hora()), url: SITE}); } catch {} }
+});
 
 /* ========= PORTADA ========= */
 const LANGNAMES = {gl:'Galego', es:'Castellano', ca:'Català', eu:'Euskara'};
