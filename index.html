@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porra 29N</title>
+<meta name="theme-color" content="#0b1430">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1430;--card:#141f47;--card2:#1b2a5c;--line:#2a3a75;--tx:#eef2ff;--mut:#9aa8d6;--acc:#ffd23f;--live:#ff3b4e;--ok:#35d07f;--bad:#ff6b6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Barlow,system-ui,sans-serif;font-size:16px;overflow-x:hidden}
+body{background:radial-gradient(1200px 500px at 50% -200px,#22357a 0%,transparent 70%),var(--bg);min-height:100vh;padding-bottom:120px}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;letter-spacing:.02em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
+header{padding:14px 0 6px;display:flex;align-items:center;gap:12px}
+.logo{font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:.9;text-transform:uppercase}
+.logo span{color:var(--acc)}
+.logo small{display:block;font-size:13px;color:var(--mut);font-family:Barlow;font-weight:600;letter-spacing:.04em;text-transform:none;margin-top:4px}
+.flags{margin-left:auto;position:relative}
+.flagbtn{border:0;background:none;padding:4px;border-radius:6px;display:block}
+.flagbtn svg{width:34px;height:23px;border-radius:3px;display:block;box-shadow:0 0 0 1px #0004}
+.flaglist{position:absolute;right:0;top:100%;background:var(--card2);border-radius:10px;padding:4px;display:none;z-index:30;box-shadow:0 8px 24px #0008}
+.flags.open .flaglist{display:block}
+.ticker{display:flex;align-items:center;gap:10px;background:#0006;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 12px;flex-wrap:wrap}
+.ticker b{font-family:'Barlow Condensed';font-size:22px;letter-spacing:.04em}
+.pill{font-family:'Barlow Condensed';font-weight:800;font-size:14px;padding:3px 8px;border-radius:6px;background:var(--acc);color:#111;letter-spacing:.06em}
+.pill.live{background:var(--live);color:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.55}}
+.ticker .r{margin-left:auto;color:var(--mut);font-size:13px;text-align:right}
+nav{display:flex;gap:6px;position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0}
+nav button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 4px;font-family:'Barlow Condensed';font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+nav button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.card h2{font-size:24px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.help{color:var(--mut);font-size:14px;margin:6px 0 10px}
+.emobtn{display:flex;align-items:center;gap:12px;width:100%;border:1px dashed var(--acc);background:#ffd23f14;border-radius:14px;padding:10px 12px;margin-top:10px;text-align:left;font-weight:700}
+.emobtn .e{font-size:40px;line-height:1;width:52px;text-align:center}
+.emogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;max-height:55vh;overflow-y:auto;padding:4px;margin-top:10px}
+.emogrid button{font-size:28px;height:52px;border:2px solid transparent;background:var(--card2);border-radius:12px;padding:0;line-height:1}
+.emogrid button.on{border-color:var(--acc);background:#ffd23f33}
+input.txt,select.txt{width:100%;font:inherit;font-size:18px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1430;color:var(--tx)}
+input.txt:focus,input.num:focus{outline:2px solid var(--acc)}
+.counter{font-family:'Barlow Condensed';font-weight:800;font-size:22px;padding:2px 10px;border-radius:8px;background:#0007;margin-left:auto}
+.counter.ok{background:var(--ok);color:#06210f}.counter.over{background:var(--bad);color:#fff}
+.hemi{width:100%;display:block;margin:4px 0 8px}
+.prow{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #ffffff0d}
+.prow:last-child{border-bottom:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.pn{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step{display:flex;align-items:center;gap:3px}
+.step button{width:36px;height:36px;border-radius:9px;border:0;background:var(--card2);font-size:20px;font-weight:700}
+.step button:active{background:var(--acc);color:#111}
+input.num{width:52px;height:36px;text-align:center;font:inherit;font-weight:700;font-size:18px;border-radius:9px;border:1px solid var(--line);background:#0b1430;color:var(--tx)}
+.joker{border:0;background:none;font-size:20px;opacity:.25;filter:grayscale(1);padding:2px}
+.joker.on{opacity:1;filter:none;transform:scale(1.15)}
+.prov{background:var(--card2);border-radius:12px;padding:10px;margin:8px 0}
+.prov h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.prov .counter{font-size:17px}
+.q{margin:12px 0}
+.q p{margin:0 0 8px;font-weight:700;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:9px 14px;font-weight:700}
+.chips button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.nrow{display:flex;align-items:center;gap:10px;margin:8px 0}
+.nrow label{flex:1;font-weight:700}
+.nrow input{width:120px;text-align:center;font-size:22px;font-weight:700}
+.note{font-size:13px;color:var(--mut)}
+.blocks{margin:10px 0 4px}
+.bbar{position:relative;display:flex;height:26px;border-radius:7px;overflow:hidden;background:#2a3a75}
+.bbar i{height:100%}
+.bmark{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;box-shadow:0 0 0 1px #000}
+.bwrap{position:relative;padding:6px 0}
+.blab{display:flex;justify-content:space-between;font-family:'Barlow Condensed';font-weight:800;font-size:18px;margin-top:4px}
+.blab span:nth-child(2){color:var(--mut);font-size:14px;font-family:Barlow;font-weight:600}
+.gov{font-weight:700;margin-top:6px;font-size:15px}
+.gov b{color:var(--acc)}
+.savebar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:25}
+.savebar .in{max-width:640px;margin:0 auto}
+.big{width:100%;border:0;border-radius:14px;padding:15px;font-family:'Barlow Condensed';font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.05em;background:var(--acc);color:#111;box-shadow:0 6px 24px #ffd23f44}
+.big:disabled{opacity:.5}
+.miss{font-size:13px;color:var(--mut);text-align:center;margin-bottom:6px}
+.banner{background:#ffd23f22;border:1px solid #ffd23f66;border-radius:12px;padding:10px 12px;font-weight:600;margin:10px 0}
+.rank{list-style:none;margin:0;padding:0}
+.rrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rrow.me{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.rpos{font-family:'Barlow Condensed';font-weight:800;font-size:26px;width:30px;text-align:center}
+.remo{font-size:30px}
+.rmid{flex:1;min-width:0}
+.rname{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar{display:flex;height:6px;border-radius:4px;overflow:hidden;background:#0006;margin-top:5px}
+.rtags{font-size:12px;color:var(--mut);margin-top:3px}
+.rpts{font-family:'Barlow Condensed';font-weight:800;font-size:30px;color:var(--acc);text-align:right;line-height:1}
+.rpts small{display:block;font-size:12px;color:var(--mut);font-family:Barlow;font-weight:600}
+.mv{font-size:12px;font-weight:700}.mv.up{color:var(--ok)}.mv.dn{color:var(--bad)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.modal{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 14px 40px;border-top:2px solid var(--acc)}
+.sheet h2{font-size:26px;display:flex;align-items:center;gap:8px}
+.x{margin-left:auto;border:0;background:var(--card2);border-radius:50%;width:38px;height:38px;font-size:20px;flex:none}
+table.det{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 14px}
+table.det th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;padding:4px}
+table.det td{padding:5px 4px;border-top:1px solid #ffffff10}
+table.det .c{text-align:center}
+.g{color:var(--ok);font-weight:700}
+.rules li{margin:10px 0;line-height:1.4}
+footer{text-align:center;color:var(--mut);font-size:12px;margin:30px 0 10px}
+footer button{border:0;background:none;color:var(--mut);font-size:18px}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:#fff;color:#111;font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;z-index:60;max-width:90%;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.row{display:flex;gap:8px;align-items:center}
+.sel{font:inherit;padding:10px;border-radius:10px;background:#0b1430;color:var(--tx);border:1px solid var(--line)}
+.sec{font-family:'Barlow Condensed';font-size:20px;text-transform:uppercase;margin:14px 0 4px;color:var(--acc)}
+.small{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:8px 12px;font-weight:700}
+.ro .step button,.ro .joker,.ro .chips button,.ro .emobtn,.ro select{pointer-events:none}
+.ro input{pointer-events:none;opacity:.85}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Porra <span>29N</span><small id="sub"></small></div>
+    <div class="flags" id="flags"></div>
+  </header>
+  <div class="ticker" id="ticker"></div>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+  <footer><span>Porra 29N</span><br><button id="adminbtn" aria-label="admin">⚙️</button></footer>
+</div>
+<div class="savebar" id="savebar"><div class="in"><div class="miss" id="miss"></div><button class="big" id="savebtn"></button></div></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========= CONFIG ========= */
+const SB_URL = 'https://pmvbllviitutbnoqpnrs.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
+
+const P = {
+  PP:{n:'PP',c:'#1d84ce'}, PSOE:{n:'PSOE',c:'#e30613'}, Vox:{n:'Vox',c:'#63be21'},
+  FA:{n:'Frente Amplio',c:'#c2187a'}, ERC:{n:'ERC',c:'#ffb232'}, Junts:{n:'Junts',c:'#20c0b2'},
+  Bildu:{n:'EH Bildu',c:'#a7c80f'}, PNV:{n:'PNV',c:'#2e8b57'}, BNG:{n:'BNG',c:'#7cc4ec'},
+  Podemos:{n:'Podemos',c:'#7a3a9e'}, SALF:{n:'SALF',c:'#6b6b6b'}, CC:{n:'CC',c:'#f2d200'},
+  UPN:{n:'UPN',c:'#2a52be'}, CFV:{n:'Compromís-Front Valencià',c:'#f39200'}, UPC:{n:'Unidad del Pueblo Canario',c:'#4fc3f7'},
+  ADA:{n:'Adelante Andalucía',c:'#0b8f4e'}, GBAI:{n:'Geroa Bai',c:'#e2007a'}, EXI:{n:'Teruel Existe',c:'#ff8a65'},
+  SYA:{n:'Soria ¡Ya!',c:'#8d6e63'}, FO:{n:'Frente Obrero',c:'#9b1c1c'},
+  OUT:{n:'*',c:'#a0a0a0'}
+};
+const CONG = ['PP','PSOE','Vox','FA','ERC','Junts','Bildu','PNV','BNG','Podemos','CFV','UPC','ADA','GBAI','EXI','SYA','SALF','CC','UPN','OUT'];
+const HEMI_ORDER = ['ADA','Podemos','UPC','CFV','FA','ERC','Bildu','BNG','PSOE','GBAI','PNV','Junts','CC','EXI','SYA','OUT','UPN','PP','SALF','Vox'];
+// Bloques: esquerda/investidura e dereita. CC, Existe, Soria Ya e outros quedan no medio.
+const ESQ = ['ADA','Podemos','UPC','CFV','FA','PSOE','ERC','Bildu','BNG','GBAI','PNV','Junts'];
+const NEU = ['CC','EXI','SYA','OUT'];
+const DER = ['UPN','PP','Vox','SALF'];
+const PARTY_OPTS = CONG.filter(k => k !== 'OUT');
+// Reparto de escanos 29N (BOE): como en 2023, Madrid 38 e Cádiz 8.
+// Candidaturas proclamadas ao Congreso (BOE 3/11/2026), as 534, circunscrición a circunscrición.
+Object.assign(P, {
+  PCTE:{n:'PCTE',c:'#7f1d1d'}, PACMA:{n:'PACMA',c:'#43a047'}, MJ:{n:'Por un Mundo Más Justo',c:'#9e9d24'}, EB:{n:'Escaños en Blanco',c:'#e0e0e0'},
+  FE:{n:'Falange (FE de las JONS)',c:'#37474f'}, FIA:{n:'Federación de los Independientes de Aragón',c:'#795548'}, PUEDE:{n:'Partido Unionista Estado de España',c:'#5c6bc0'},
+  LIB:{n:'Liberación Canaria',c:'#26a69a'}, DRG:{n:'Drago Canarias',c:'#66bb6a'}, PCPC:{n:'Partido Comunista del Pueblo Canario',c:'#b71c1c'},
+  AUT:{n:'Partido Autónomos',c:'#90a4ae'}, PDSJE:{n:'Partido Demócrata Social Jubilados Europeos',c:'#a1887f'}, ALANTRE:{n:'Proyecto Alantre',c:'#ab47bc'},
+  PREPAL:{n:'PREPAL (Regionalista del País Leonés)',c:'#c62828'}, PANCAL:{n:'PANCAL-URCI',c:'#6a1b9a'}, D21:{n:'Democracia para el Siglo 21',c:'#546e7a'},
+  ALHORA:{n:'Alhora',c:'#ff7043'}, CNV:{n:'Convergents',c:'#1565c0'}, VLC:{n:'Valencia Unida',c:'#0277bd'}, RRB:{n:'Renacer Renaixer',c:'#8e24aa'},
+  AGV:{n:'Agenda Valenciana',c:'#f9a825'}, NEX:{n:'Nuevo Extremeñismo-Adelante Extremadura',c:'#2e7d32'}, AMA:{n:'Alternativa Malagueña',c:'#00838f'},
+  PH:{n:'Partido Humanista',c:'#ef6c00'}, IE:{n:'Iustitia Europa',c:'#3949ab'}, TE:{n:'Tercera Edad en Acción',c:'#8d6e63'},
+  EGU:{n:'Eguzkilore',c:'#fdd835'}, PFAC:{n:'Feministas al Congreso',c:'#d81b60'}
+});
+P.EXI.n = 'Teruel Existe';
+const PRIO = ['PP','PSOE','Vox','FA','Podemos','BNG','ERC','Junts','PNV','Bildu','GBAI','UPN','CFV','UPC','CC','ADA','EXI','SYA','SALF','FO'];
+const prio = k => { const i = PRIO.indexOf(k); return i < 0 ? 99 : i; };
+const L = s => s.split(' ').sort((a, b) => prio(a) - prio(b));
+const CCAA = [
+ {k:'gal',n:'Galicia',lab:{PSOE:'PSdeG-PSOE',FA:'Frente Amplio-Fronte Ampla',PCTE:'PCTG'},p:[
+   ['A Coruña',8,L('PSOE Vox PP SALF PCTE BNG FO Podemos FA')],['Lugo',4,L('PSOE Podemos Vox FO BNG PP FA SALF')],
+   ['Ourense',4,L('PSOE FO PCTE Podemos Vox SALF PP BNG MJ FA')],['Pontevedra',7,L('FO Vox PCTE PSOE EB PP FA BNG SALF Podemos')]]},
+ {k:'and',n:'Andalucía',p:[
+   ['Almería',6,L('PSOE FO SALF ADA PACMA Vox PP MJ EB PCTE Podemos FA')],['Cádiz',8,L('PSOE FO ADA SALF PCTE Vox PACMA FA Podemos MJ PP')],
+   ['Córdoba',6,L('PSOE FO ADA SALF Vox PCTE PACMA FE PP FA Podemos EB')],['Granada',7,L('FO PSOE ADA PCTE SALF Vox PACMA Podemos MJ PP FA')],
+   ['Huelva',5,L('FO PSOE ADA Vox PCTE PP FA SALF PACMA Podemos')],['Jaén',5,L('FO PSOE ADA PCTE SALF Vox PACMA PP Podemos MJ FA')],
+   ['Málaga',11,L('FO PSOE ADA PACMA Vox SALF PP AMA PCTE Podemos FA')],['Sevilla',12,L('FO PSOE ADA SALF Vox PCTE PACMA Podemos FA PP MJ')]]},
+ {k:'ara',n:'Aragón',lab:{FA:'CHA-IU-MS-Frente Amplio'},p:[
+   ['Huesca',3,L('PSOE FO PCTE Vox SALF PACMA MJ Podemos PP FA FIA')],['Teruel',3,L('PSOE FO Vox PCTE SALF EXI FE PACMA PP Podemos')],
+   ['Zaragoza',7,L('FO PSOE PCTE MJ Vox Podemos FIA PP FA SALF')]]},
+ {k:'ast',n:'Asturias',lab:{FA:'Frente Ampliu por Asturies'},p:[['Asturias',7,L('FO PSOE SALF Vox MJ PCTE Podemos PUEDE PP PACMA FA')]]},
+ {k:'bal',n:'Illes Balears',lab:{PSOE:'PSIB-PSOE',FA:'Ara Més-Front Ampli'},p:[['Illes Balears',8,L('FO PSOE Vox PCTE SALF PP FA')]]},
+ {k:'can',n:'Canarias',lab:{CC:'CCa-1.ºCan (Coalición Canaria)'},p:[
+   ['Las Palmas',8,L('PSOE LIB PP DRG FO Vox PCTE CC SALF MJ UPC PACMA PCPC EB')],['Santa Cruz de Tenerife',7,L('PSOE CC PP DRG SALF PACMA FO Vox UPC LIB PCTE AUT')]]},
+ {k:'cnt',n:'Cantabria',p:[['Cantabria',5,L('PSOE FO Podemos Vox PCTE PP FA')]]},
+ {k:'clm',n:'Castilla-La Mancha',p:[
+   ['Albacete',4,L('PSOE FO SALF MJ Vox Podemos PACMA PP FA')],['Ciudad Real',5,L('PSOE FO Vox Podemos PP FA')],
+   ['Cuenca',3,L('FO PSOE SALF Vox PCTE Podemos PP MJ PACMA FA')],['Guadalajara',3,L('FO PCTE SALF Vox PSOE FA Podemos PP MJ FE')],
+   ['Toledo',6,L('PSOE FO SALF Vox FE PP Podemos FA PCTE')]]},
+ {k:'cyl',n:'Castilla y León',p:[
+   ['Ávila',3,L('PSOE MJ SALF FO PCTE Vox Podemos PP PDSJE FA')],['Burgos',4,L('FO PSOE SALF Podemos Vox MJ PCTE PP FA')],
+   ['León',4,L('PSOE FO PACMA SALF ALANTRE Vox PREPAL PCTE Podemos PP FA EB')],['Palencia',3,L('PSOE SALF Vox Podemos FE PCTE FO PP MJ EB FA')],
+   ['Salamanca',4,L('FO PSOE Podemos SALF Vox PREPAL PCTE PP FA')],['Segovia',3,L('FO PSOE MJ SALF Vox PACMA Podemos PCTE FA PP')],
+   ['Soria',2,L('FO PCTE MJ PSOE SALF Vox SYA FA PP EB Podemos')],['Valladolid',5,L('PSOE FO SALF PANCAL MJ Vox PACMA FE Podemos PCTE PP FA EB')],
+   ['Zamora',3,L('PSOE PCTE PREPAL SALF Vox Podemos PP FO FA')]]},
+ {k:'cat',n:'Catalunya',lab:{PSOE:'PSC',FA:'Comuns-Front Ampli',PCTE:'PCTC',Junts:'Junts per Catalunya'},p:[
+   ['Barcelona',32,L('PSOE Junts ERC FO SALF PCTE Vox FA PP D21 ALHORA')],['Girona',6,L('PSOE FO Junts ERC FA PCTE PACMA Vox ALHORA PP')],
+   ['Lleida',4,L('PSOE Junts FO ERC FA PCTE Vox PACMA PP ALHORA')],['Tarragona',6,L('PSOE ERC FO Junts PCTE SALF FA Vox PACMA CNV MJ PP ALHORA')]]},
+ {k:'val',n:'Comunitat Valenciana',p:[
+   ['Alacant',12,L('PSOE FO AUT SALF PCTE CFV Vox PACMA PP')],['Castelló',5,L('PSOE AUT FO SALF PCTE Vox FE CFV PACMA PP')],
+   ['València',16,L('PSOE FO PCTE Vox CFV SALF PACMA VLC RRB FE PP MJ AGV')]]},
+ {k:'ext',n:'Extremadura',p:[['Badajoz',5,L('PSOE SALF Vox FO NEX PP FA MJ Podemos')],['Cáceres',4,L('PSOE SALF PCTE Vox FO PP Podemos FA NEX')]]},
+ {k:'mad',n:'Comunidad de Madrid',p:[['Madrid',38,L('FO PSOE FE Vox PCTE PH D21 IE MJ SALF PP PACMA FA Podemos')]]},
+ {k:'mur',n:'Región de Murcia',p:[['Murcia',10,L('FO PSOE TE PCTE Vox SALF PP Podemos FA EB')]]},
+ {k:'nav',n:'Navarra',lab:{Bildu:'EH Bildu-ERC',PSOE:'PSN-PSOE',UPN:'UPN-PP',FA:'Frente Amplio-Fronte Zabala'},p:[['Navarra',5,L('Bildu FO PSOE EGU GBAI MJ UPN SALF Vox Podemos FA PACMA PCTE')]]},
+ {k:'eus',n:'Euskadi',lab:{PSOE:'PSE-EE',PCTE:'PCTE/ELAK',FA:'Frente Amplio-Fronte Zabala'},p:[
+   ['Araba',4,L('PSOE Bildu PNV EB Vox PACMA Podemos PCTE SALF FO PP FA PFAC MJ')],['Bizkaia',8,L('PNV PSOE Bildu PCTE Vox FA Podemos PACMA FO PP MJ')],
+   ['Gipuzkoa',6,L('Bildu PSOE PNV PACMA FO EB Vox Podemos PP PCTE FA')]]},
+ {k:'rio',n:'La Rioja',p:[['La Rioja',4,L('PSOE FO SALF FA PCTE Vox Podemos PP EB PACMA')]]},
+ {k:'ceu',n:'Ceuta',p:[['Ceuta',1,L('PP PSOE Vox Podemos SALF FO')]]},
+ {k:'mel',n:'Melilla',p:[['Melilla',1,L('PSOE FO SALF Vox PP')]]},
+];
+const CA = k => CCAA.find(c => c.k === k) || CCAA[0];
+const provParties = (ca, i) => ca.p[i][2];
+const caLabel = (ca, k) => (ca.lab && ca.lab[k]) || pname(k);
+const caSeats = ca => ca.p.reduce((a, p) => a + p[1], 0);
+const CIRCS = CCAA.flatMap(c => c.p.map(p => p[0])).sort((a, b) => a.localeCompare(b, 'es'));
+const EMOJIS = ['🦊','🐙','🦉','🐸','🐼','🦄','🐔','🐷','🐮','🐵','🦁','🐨','🐧','🦖','🐢','🐝','🦀','🐬','🦩','🐌','🦔','🐈','🐕','🐴','🌵','🍄','🌶️','🍕','🧀','🥨','🍙','🌮','🍷','🎺','🎻','🥁','🎤','🎭','🎩','👑','🤠','🥸','🤓','😎','🤖','👽','👻','💀','🧙','🧛','🦸','🧜','🗳️','📊','🔮','🍀','🔥','⚡','🌈','🚀','⚽','🎯','🎲','🃏'];
+
+/* ========= I18N ========= */
+const T = {
+gl:{co_q:'Que partidos sumarán a maioría de goberno? (escolle varios)',co_sum:'Coas túas cifras suman',co_spare:'sobra algún partido',caro_q:'Escano máis caro: que partido necesita máis votos por escano?',minp_q:'Circunscrición con MENOS participación',maxp_q:'Circunscrición con MÁIS participación',choose:'— Escoller —',ca_strict:'Só aparecen as candidaturas que se presentan de verdade en cada circunscrición.',sub:'Eleccións xerais · 29 de novembro',tab_mine:'A miña porra',tab_rank:'Ranking',tab_rules:'Puntos',closes_in:'Pecha en',closed:'Porra pechada',live:'EN DIRECTO',final:'RESULTADO FINAL',open:'ABERTA',counted:'escrutado',
+s_you:'Quen es?',name_ph:'O teu nome',pick:'Toca para escoller o teu emoji',pick_t:'Escolle o teu emoji',
+s_cong:'Congreso · 350',cong_help:'Reparte os 350 escanos. Toca 🃏 nun partido para que puntúe dobre.',others:'Outros',
+s_ca:'A túa comunidade',ca_help:'Escolle a túa comunidade e reparte os seus escanos provincia a provincia. Todas valen o mesmo.',
+s_q:'Preguntas',mv_q:'Partido máis votado',gov_q:'Que bloque suma maioría absoluta (176)?',der:'PP + Vox (+UPN, SALF)',esq:'PSOE + Frente Amplio + socios',non:'Ningún: bloqueo',
+your_gov:'Coas túas cifras',real_gov:'Co resultado',gov_der:'suma a dereita',gov_esq:'suma o bloque de investidura',gov_non:'ninguén chega a 176',
+s_part:'Participación ao centésimo',part_help:'50 puntos menos 10 por cada punto de erro. Clavala ao centésimo: +10. É o dato da noite electoral, sen voto CERA (2023: 70,40 %).',av:'Avances de hoxe',
+save:'Gardar a miña porra',update:'Actualizar a miña porra',saved:'Porra gardada! Podes cambiala ata o peche.',missing:'Falta',m_name:'nome e emoji',m_cong:'cadrar os 350',m_ca:'cadrar a túa comunidade',m_q:'as dúas preguntas',m_num:'a participación',
+err_name:'Ese nome xa está collido',err_closed:'A porra xa pechou',err_net:'Erro de conexión. Téntao de novo.',readonly:'A porra está pechada: esta é a túa aposta.',noentry:'Non chegaches a tempo: a porra xa pechou 😅',
+players:'xogando',hidden:'As porras vense ao pechar 🤫',nobody:'Aínda non xoga ninguén. Sé a primeira persoa!',waiting:'Porra pechada. Agardando os primeiros datos do escrutinio…',avg:'A porra media do grupo',ready:'porra feita',
+real:'Real',bet:'Porra',pts:'pts',sec_cong:'Congreso',sec_ca:'Comunidade',sec_q:'Preguntas',sec_part:'Participación',share:'Compartir',share_text:'Xoga á porra do 29N 🗳️',copied:'Ligazón copiada',
+leader:'Líder',last:'Farolillo vermello',nailed:'Clavada!',pleno:'Pleno!',admin:'Panel de resultados',enter:'Entrar',publish:'Publicar resultados',state:'Estado',st_aberta:'Aberta',st_directo:'En directo',st_final:'Final',deadline:'Peche das porras',savedl:'Gardar peche',del:'Borrar',sure:'Seguro?',pin_bad:'PIN incorrecto',published:'Resultados publicados',ca_used:'Comunidades en xogo',
+r_title:'Como se puntúa',r1:'<b>Congreso</b>: por cada partido, 10 puntos menos 1 por cada escano de erro (mínimo 0), e +5 se o clavas. O comodín 🃏 dobra os puntos dese partido.',r2:'<b>A túa comunidade</b>: vale o mesmo en toda España, sexa Galicia, Andalucía ou Ceuta. Levas 50 × a porcentaxe de escanos ben colocados, e +10 se acertas todas as provincias.',r3:'<b>Preguntas</b>: partido máis votado 20 · coalición de goberno 30 se suma 176 e non sobra ningún partido (15 se suma pero sobra algún) · escano máis caro 15 · circunscrición con menos participación 15 · e con máis participación 15.',r4:'<b>Participación</b>: 50 puntos menos 10 por cada punto de erro (se fallas por 0,37, levas 46,3). Clavala ao centésimo: +10.',r5:'<b>Desempate</b>: quen máis se achegue á participación.',r6:'A porra pecha ás {h}, despois do avance de participación das 18:00. Ata entón podes cambiala e ninguén ve as dos demais. Despois o ranking móvese <b>en directo</b> co escrutinio.',max:'Máximo',editme:'Toca unha fila para ver o detalle'},
+es:{co_q:'¿Qué partidos sumarán la mayoría de gobierno? (elige varios)',co_sum:'Con tus cifras suman',co_spare:'sobra algún partido',caro_q:'Escaño más caro: ¿qué partido necesita más votos por escaño?',minp_q:'Circunscripción con MENOS participación',maxp_q:'Circunscripción con MÁS participación',choose:'— Elegir —',ca_strict:'Solo aparecen las candidaturas que se presentan de verdad en cada circunscripción.',sub:'Elecciones generales · 29 de noviembre',tab_mine:'Mi porra',tab_rank:'Ranking',tab_rules:'Puntos',closes_in:'Cierra en',closed:'Porra cerrada',live:'EN DIRECTO',final:'RESULTADO FINAL',open:'ABIERTA',counted:'escrutado',
+s_you:'¿Quién eres?',name_ph:'Tu nombre',pick:'Toca para elegir tu emoji',pick_t:'Elige tu emoji',
+s_cong:'Congreso · 350',cong_help:'Reparte los 350 escaños. Toca 🃏 en un partido para que puntúe doble.',others:'Otros',
+s_ca:'Tu comunidad',ca_help:'Elige tu comunidad y reparte sus escaños provincia a provincia. Todas valen lo mismo.',
+s_q:'Preguntas',mv_q:'Partido más votado',gov_q:'¿Qué bloque suma mayoría absoluta (176)?',der:'PP + Vox (+UPN, SALF)',esq:'PSOE + Frente Amplio + socios',non:'Ninguno: bloqueo',
+your_gov:'Con tus cifras',real_gov:'Con el resultado',gov_der:'suma la derecha',gov_esq:'suma el bloque de investidura',gov_non:'nadie llega a 176',
+s_part:'Participación al centésimo',part_help:'50 puntos menos 10 por cada punto de error. Clavarla al centésimo: +10. Es el dato de la noche electoral, sin voto CERA (2023: 70,40 %).',av:'Avances de hoy',
+save:'Guardar mi porra',update:'Actualizar mi porra',saved:'¡Porra guardada! Puedes cambiarla hasta el cierre.',missing:'Falta',m_name:'nombre y emoji',m_cong:'cuadrar los 350',m_ca:'cuadrar tu comunidad',m_q:'las dos preguntas',m_num:'la participación',
+err_name:'Ese nombre ya está cogido',err_closed:'La porra ya cerró',err_net:'Error de conexión. Inténtalo de nuevo.',readonly:'La porra está cerrada: esta es tu apuesta.',noentry:'No llegaste a tiempo: la porra ya cerró 😅',
+players:'jugando',hidden:'Las porras se ven al cerrar 🤫',nobody:'Todavía no juega nadie. ¡Sé la primera persona!',waiting:'Porra cerrada. Esperando los primeros datos del escrutinio…',avg:'La porra media del grupo',ready:'porra hecha',
+real:'Real',bet:'Porra',pts:'pts',sec_cong:'Congreso',sec_ca:'Comunidad',sec_q:'Preguntas',sec_part:'Participación',share:'Compartir',share_text:'Juega a la porra del 29N 🗳️',copied:'Enlace copiado',
+leader:'Líder',last:'Farolillo rojo',nailed:'¡Clavada!',pleno:'¡Pleno!',admin:'Panel de resultados',enter:'Entrar',publish:'Publicar resultados',state:'Estado',st_aberta:'Abierta',st_directo:'En directo',st_final:'Final',deadline:'Cierre de las porras',savedl:'Guardar cierre',del:'Borrar',sure:'¿Seguro?',pin_bad:'PIN incorrecto',published:'Resultados publicados',ca_used:'Comunidades en juego',
+r_title:'Cómo se puntúa',r1:'<b>Congreso</b>: por cada partido, 10 puntos menos 1 por cada escaño de error (mínimo 0), y +5 si lo clavas. El comodín 🃏 dobla los puntos de ese partido.',r2:'<b>Tu comunidad</b>: vale lo mismo en toda España, sea Galicia, Andalucía o Ceuta. Te llevas 50 × el porcentaje de escaños bien colocados, y +10 si aciertas todas las provincias.',r3:'<b>Preguntas</b>: partido más votado 20 · coalición de gobierno 30 si suma 176 y no sobra ningún partido (15 si suma pero sobra alguno) · escaño más caro 15 · circunscripción con menos participación 15 · y con más participación 15.',r4:'<b>Participación</b>: 50 puntos menos 10 por cada punto de error (si fallas por 0,37, te llevas 46,3). Clavarla al centésimo: +10.',r5:'<b>Desempate</b>: quien más se acerque a la participación.',r6:'La porra cierra a las {h}, después del avance de participación de las 18:00. Hasta entonces puedes cambiarla y nadie ve las de los demás. Luego el ranking se mueve <b>en directo</b> con el escrutinio.',max:'Máximo',editme:'Toca una fila para ver el detalle'},
+ca:{co_q:'Quins partits sumaran la majoria de govern? (tria\'n diversos)',co_sum:'Amb les teves xifres sumen',co_spare:'hi sobra algun partit',caro_q:'Escó més car: quin partit necessita més vots per escó?',minp_q:'Circumscripció amb MENYS participació',maxp_q:'Circumscripció amb MÉS participació',choose:'— Triar —',ca_strict:'Només hi surten les candidatures que es presenten de debò a cada circumscripció.',sub:'Eleccions generals · 29 de novembre',tab_mine:'La meva porra',tab_rank:'Rànquing',tab_rules:'Punts',closes_in:'Tanca en',closed:'Porra tancada',live:'EN DIRECTE',final:'RESULTAT FINAL',open:'OBERTA',counted:'escrutat',
+s_you:'Qui ets?',name_ph:'El teu nom',pick:'Toca per triar el teu emoji',pick_t:'Tria el teu emoji',
+s_cong:'Congrés · 350',cong_help:'Reparteix els 350 escons. Toca 🃏 en un partit perquè puntuï doble.',others:'Altres',
+s_ca:'La teva comunitat',ca_help:'Tria la teva comunitat i reparteix-ne els escons província a província. Totes valen el mateix.',
+s_q:'Preguntes',mv_q:'Partit més votat',gov_q:'Quin bloc suma majoria absoluta (176)?',der:'PP + Vox (+UPN, SALF)',esq:'PSOE + Frente Amplio + socis',non:'Cap: bloqueig',
+your_gov:'Amb les teves xifres',real_gov:'Amb el resultat',gov_der:'suma la dreta',gov_esq:'suma el bloc d\'investidura',gov_non:'ningú arriba a 176',
+s_part:'Participació al centèsim',part_help:'50 punts menys 10 per cada punt d\'error. Clavar-la al centèsim: +10. És la dada de la nit electoral, sense vot CERA (2023: 70,40 %).',av:'Avanços d\'avui',
+save:'Desar la meva porra',update:'Actualitzar la meva porra',saved:'Porra desada! La pots canviar fins al tancament.',missing:'Falta',m_name:'nom i emoji',m_cong:'quadrar els 350',m_ca:'quadrar la teva comunitat',m_q:'les dues preguntes',m_num:'la participació',
+err_name:'Aquest nom ja està agafat',err_closed:'La porra ja ha tancat',err_net:'Error de connexió. Torna-ho a provar.',readonly:'La porra està tancada: aquesta és la teva aposta.',noentry:'No hi has arribat a temps: la porra ja ha tancat 😅',
+players:'jugant',hidden:'Les porres es veuen en tancar 🤫',nobody:'Encara no hi juga ningú. Sigues la primera persona!',waiting:'Porra tancada. Esperant les primeres dades de l\'escrutini…',avg:'La porra mitjana del grup',ready:'porra feta',
+real:'Real',bet:'Porra',pts:'pts',sec_cong:'Congrés',sec_ca:'Comunitat',sec_q:'Preguntes',sec_part:'Participació',share:'Compartir',share_text:'Juga a la porra del 29N 🗳️',copied:'Enllaç copiat',
+leader:'Líder',last:'Fanalet vermell',nailed:'Clavada!',pleno:'Ple!',admin:'Tauler de resultats',enter:'Entrar',publish:'Publicar resultats',state:'Estat',st_aberta:'Oberta',st_directo:'En directe',st_final:'Final',deadline:'Tancament de les porres',savedl:'Desar tancament',del:'Esborrar',sure:'Segur?',pin_bad:'PIN incorrecte',published:'Resultats publicats',ca_used:'Comunitats en joc',
+r_title:'Com es puntua',r1:'<b>Congrés</b>: per cada partit, 10 punts menys 1 per cada escó d\'error (mínim 0), i +5 si l\'encertes. El comodí 🃏 dobla els punts d\'aquell partit.',r2:'<b>La teva comunitat</b>: val el mateix a tot Espanya, sigui Galícia, Andalusia o Ceuta. T\'endús 50 × el percentatge d\'escons ben col·locats, i +10 si encertes totes les províncies.',r3:'<b>Preguntes</b>: partit més votat 20 · coalició de govern 30 si suma 176 i no hi sobra cap partit (15 si suma però en sobra algun) · escó més car 15 · circumscripció amb menys participació 15 · i amb més participació 15.',r4:'<b>Participació</b>: 50 punts menys 10 per cada punt d\'error (si falles per 0,37, t\'endús 46,3). Clavar-la al centèsim: +10.',r5:'<b>Desempat</b>: qui s\'acosti més a la participació.',r6:'La porra tanca a les {h}, després de l\'avanç de participació de les 18:00. Fins aleshores la pots canviar i ningú veu les dels altres. Després el rànquing es mou <b>en directe</b> amb l\'escrutini.',max:'Màxim',editme:'Toca una fila per veure el detall'},
+eu:{co_q:'Zein alderdik osatuko dute gobernu-gehiengoa? (aukeratu batzuk)',co_sum:'Zure zenbakiekin',co_spare:'alderdiren bat soberan',caro_q:'Eserleku garestiena: zein alderdik behar ditu boto gehien eserleku bakoitzeko?',minp_q:'Parte-hartze TXIKIENA duen barrutia',maxp_q:'Parte-hartze HANDIENA duen barrutia',choose:'— Aukeratu —',ca_strict:'Barruti bakoitzean benetan aurkezten diren hautagaitzak baino ez dira agertzen.',sub:'Hauteskunde orokorrak · azaroaren 29a',tab_mine:'Nire porra',tab_rank:'Sailkapena',tab_rules:'Puntuak',closes_in:'Ixteko',closed:'Porra itxita',live:'ZUZENEAN',final:'AZKEN EMAITZA',open:'IREKITA',counted:'zenbatuta',
+s_you:'Nor zara?',name_ph:'Zure izena',pick:'Sakatu zure emojia aukeratzeko',pick_t:'Aukeratu zure emojia',
+s_cong:'Kongresua · 350',cong_help:'Banatu 350 eserlekuak. Sakatu 🃏 alderdi batean puntu bikoitzak lortzeko.',others:'Besteak',
+s_ca:'Zure erkidegoa',ca_help:'Aukeratu zure erkidegoa eta banatu bere eserlekuak probintziaz probintzia. Guztiek balio berdina dute.',
+s_q:'Galderak',mv_q:'Alderdi bozkatuena',gov_q:'Zein blokek lortzen du gehiengo osoa (176)?',der:'PP + Vox (+UPN, SALF)',esq:'PSOE + Frente Amplio + bazkideak',non:'Bat ere ez: blokeoa',
+your_gov:'Zure zenbakiekin',real_gov:'Emaitzarekin',gov_der:'eskuinak lortzen du',gov_esq:'inbestidura blokeak lortzen du',gov_non:'inor ez da 176ra iristen',
+s_part:'Parte-hartzea ehunenera',part_help:'50 puntu, errore-puntu bakoitzeko 10 gutxiago. Ehunenera asmatuz gero: +10. Hauteskunde gaueko datua da, CERA botorik gabe (2023: % 70,40).',av:'Gaurko aurrerapenak',
+save:'Nire porra gorde',update:'Nire porra eguneratu',saved:'Porra gordeta! Itxi arte alda dezakezu.',missing:'Falta da',m_name:'izena eta emojia',m_cong:'350ak osatu',m_ca:'zure erkidegoa osatu',m_q:'bi galderak',m_num:'parte-hartzea',
+err_name:'Izen hori hartuta dago',err_closed:'Porra itxi da',err_net:'Konexio errorea. Saiatu berriro.',readonly:'Porra itxita dago: hau da zure apustua.',noentry:'Ez zara garaiz iritsi: porra itxi da 😅',
+players:'jokatzen',hidden:'Porrak itxitakoan ikusiko dira 🤫',nobody:'Oraindik inork ez du jokatzen. Izan zu lehena!',waiting:'Porra itxita. Zenbaketaren lehen datuen zain…',avg:'Taldearen batez besteko porra',ready:'porra eginda',
+real:'Benetan',bet:'Porra',pts:'pt',sec_cong:'Kongresua',sec_ca:'Erkidegoa',sec_q:'Galderak',sec_part:'Parte-hartzea',share:'Partekatu',share_text:'Jokatu 29N-ko porran 🗳️',copied:'Esteka kopiatuta',
+leader:'Liderra',last:'Farol gorria',nailed:'Josita!',pleno:'Betea!',admin:'Emaitzen panela',enter:'Sartu',publish:'Emaitzak argitaratu',state:'Egoera',st_aberta:'Irekita',st_directo:'Zuzenean',st_final:'Amaiera',deadline:'Porren itxiera',savedl:'Itxiera gorde',del:'Ezabatu',sure:'Ziur?',pin_bad:'PIN okerra',published:'Emaitzak argitaratuta',ca_used:'Jokoan dauden erkidegoak',
+r_title:'Nola puntuatzen da',r1:'<b>Kongresua</b>: alderdi bakoitzeko, 10 puntu, errore-eserleku bakoitzeko 1 gutxiago (gutxienez 0), eta +5 asmatuz gero. 🃏 komodinak alderdi horren puntuak bikoizten ditu.',r2:'<b>Zure erkidegoa</b>: berdin balio du Espainia osoan, Galizia, Andaluzia edo Ceuta izan. 50 × ondo kokatutako eserlekuen ehunekoa, eta +10 probintzia guztiak asmatuz gero.',r3:'<b>Galderak</b>: alderdi bozkatuena 20 · gobernu-koalizioa 30, 176ra iristen bada eta alderdirik soberan ez badago (15 iristen bada baina soberan badago) · eserleku garestiena 15 · parte-hartze txikiena duen barrutia 15 · eta handiena 15.',r4:'<b>Parte-hartzea</b>: 50 puntu, errore-puntu bakoitzeko 10 gutxiago (0,37ko erroreak 46,3). Ehunenera asmatuz gero: +10.',r5:'<b>Berdinketa</b>: parte-hartzera gehien hurbiltzen dena.',r6:'Porra {h}etan ixten da, 18:00etako parte-hartze aurrerapenaren ondoren. Ordura arte alda dezakezu eta inork ez ditu besteenak ikusten. Gero sailkapena <b>zuzenean</b> mugitzen da zenbaketarekin.',max:'Gehienez',editme:'Sakatu lerro bat xehetasunak ikusteko'}
+};
+const FLAGS = {
+ gl:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 0H5L30 16.7V20H25L0 3.3Z" fill="#0099d6"/></svg>',
+ ca:'<svg viewBox="0 0 27 18"><rect width="27" height="18" fill="#fcdd09"/><g fill="#da121a"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g></svg>',
+ eu:'<svg viewBox="0 0 28 16"><rect width="28" height="16" fill="#d52b1e"/><path d="M0 0L28 16M28 0L0 16" stroke="#009b48" stroke-width="2.4"/><path d="M14 0V16M0 8H28" stroke="#fff" stroke-width="2.4"/></svg>',
+ es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>'
+};
+let lang = localStorage.getItem('porra_lang') || 'gl';
+const t = k => (T[lang] && T[lang][k]) || T.gl[k] || k;
+const pname = k => k === 'OUT' ? t('others') : P[k].n;
+const optLabel = v => P[v] ? pname(v) : t(v);
+
+/* ========= STATE ========= */
+function pick(o, keys) { const r = {}; keys.forEach(k => { if (o && o[k] != null) r[k] = +o[k] || 0; }); return r; };
+let tab = localStorage.getItem('porra_tab') || 'mine';
+let me = JSON.parse(localStorage.getItem('porra_me') || 'null');
+let pred = fixPred(JSON.parse(localStorage.getItem('porra_draft2') || 'null'));
+let nome = localStorage.getItem('porra_nome') || '', emoji = localStorage.getItem('porra_emoji') || '';
+let state = {peche:'2026-11-29T18:00:00Z', estado:'aberta', resultados:null};
+let entries = [], offset = 0, loaded = false, prevPos = {}, moves = {};
+let admin = {pin: sessionStorage.getItem('porra_pin') || null, res: null};
+
+function emptyC(){ const c = {}; CONG.forEach(k => c[k] = 0); return c; }
+function emptyCA(k){ const ca = CA(k); return ca.p.map((_, i) => { const o = {}; provParties(ca, i).forEach(p => o[p] = 0); return o; }); }
+function fixPred(p){
+  p = p && typeof p === 'object' ? p : {};
+  const out = {c: Object.assign(emptyC(), pick(p.c, CONG)), j: p.j || null, mv: p.mv || null, co: Array.isArray(p.co) ? p.co.filter(k => P[k]) : [],
+    caro: p.caro || null, minp: p.minp || '', maxp: p.maxp || '', part: p.part ?? '', ca: CA(p.ca).k};
+  out.a = emptyCA(out.ca);
+  if (Array.isArray(p.a) && p.a.length === out.a.length) p.a.forEach((o, i) => Object.assign(out.a[i], pick(o, Object.keys(out.a[i]))));
+  return out;
+}
+const num = v => { if (v === '' || v == null) return NaN; return parseFloat(String(v).replace(',', '.')); };
+const sum = o => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now = () => Date.now() + offset;
+const isClosed = () => now() >= new Date(state.peche).getTime();
+const $ = s => document.querySelector(s);
+const loc = () => lang === 'eu' ? 'eu' : lang === 'ca' ? 'ca' : lang === 'gl' ? 'gl' : 'es';
+const fmt = (v, d = 2) => isNaN(v) ? '—' : v.toLocaleString(loc(), {minimumFractionDigits:d, maximumFractionDigits:d});
+const fmtP = v => (Math.round(v * 10) / 10).toLocaleString(loc(), {maximumFractionDigits:1});
+const hora = () => new Date(state.peche).toLocaleTimeString(loc(), {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Madrid'});
+function toast(m){ const el = $('#toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), 2600); }
+function saveDraft(){ localStorage.setItem('porra_draft2', JSON.stringify(pred)); localStorage.setItem('porra_nome', nome); localStorage.setItem('porra_emoji', emoji); }
+
+/* ========= API ========= */
+async function rpc(fn, body = {}){
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method:'POST', headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const txt = await r.text(); let d; try { d = JSON.parse(txt); } catch { d = txt; }
+  if (!r.ok) throw new Error((d && d.message) || txt);
+  return d;
+}
+async function refresh(){
+  try {
+    const t0 = Date.now();
+    const [st, list] = await Promise.all([rpc('porra_estado'), rpc('porra_listar', {p_token: me ? me.token : null})]);
+    offset = new Date(st.agora).getTime() - (t0 + Date.now()) / 2;
+    state = st; entries = list || [];
+    if (me && !entries.find(e => e.id === me.id)) { me = null; localStorage.removeItem('porra_me'); }
+    if (me && !loaded) { const mine = entries.find(e => e.id === me.id); if (mine && mine.prediccion) { pred = fixPred(mine.prediccion); nome = mine.nome; emoji = mine.emoji; renderMine.done = false; } }
+    loaded = true;
+    if (tab === 'rank') renderRank();
+    else if (tab === 'mine' && !(document.activeElement && document.activeElement.matches('input')) && !$('#modal').classList.contains('open')) { if (!renderMine.done || isClosed() !== renderMine.closed) renderMine(); else renderAvances(); }
+    else if (tab === 'rules') renderRules();
+    renderTicker();
+  } catch (e) { console.warn(e); }
+}
+
+/* ========= VISUALS ========= */
+const HEMI_POS = (() => {
+  const rows = 11, total = 350, r0 = 0.36, pos = [];
+  const radii = Array.from({length: rows}, (_, i) => r0 + (1 - r0) * i / (rows - 1));
+  const rs = radii.reduce((a, b) => a + b, 0);
+  let counts = radii.map(r => Math.round(total * r / rs));
+  counts[rows - 1] += total - counts.reduce((a, b) => a + b, 0);
+  radii.forEach((r, i) => { const n = counts[i]; for (let j = 0; j < n; j++) { const a = Math.PI * (1 - j / (n - 1)); pos.push({x: r * Math.cos(a), y: -r * Math.sin(a), a}); } });
+  pos.sort((p, q) => q.a - p.a || (Math.hypot(p.x, p.y) - Math.hypot(q.x, q.y)));
+  return pos;
+})();
+function hemiSVG(c){
+  const cols = []; HEMI_ORDER.forEach(k => { const n = Math.max(0, +c[k] || 0); for (let i = 0; i < n; i++) cols.push(P[k].c); });
+  const dots = HEMI_POS.map((p, i) => `<circle cx="${p.x.toFixed(3)}" cy="${p.y.toFixed(3)}" r="0.027" fill="${cols[i] || '#2a3a75'}"/>`).join('');
+  return `<svg class="hemi" viewBox="-1.06 -1.06 2.12 1.12">${dots}<text x="0" y="-0.06" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="0.2" fill="#eef2ff">${sum(c)}</text></svg>`;
+}
+function blocSums(c){ const s = l => l.reduce((a, k) => a + (+c[k] || 0), 0); return {e: s(ESQ), n: s(NEU), d: s(DER)}; }
+function govOf(c){ const b = blocSums(c); return b.d >= 176 ? 'der' : b.e >= 176 ? 'esq' : 'non'; }
+function blockBar(c, label){
+  const b = blocSums(c), w = n => (n / 350 * 100) + '%';
+  const segs = [...ESQ, ...NEU, ...DER].map(k => `<i style="width:${w(+c[k] || 0)};background:${P[k].c}"></i>`).join('');
+  const g = govOf(c);
+  return `<div class="blocks"><div class="bwrap"><div class="bbar">${segs}</div>
+    <div class="bmark" style="left:calc(${176 / 350 * 100}% - 1px)"></div><div class="bmark" style="left:calc(${174 / 350 * 100}% - 1px)"></div></div>
+    <div class="blab"><span style="color:${P.PSOE.c}">◀ ${b.e}</span><span>176</span><span style="color:${P.PP.c}">${b.d} ▶</span></div>
+    <div class="gov">${label}: <b>${t('gov_' + g)}</b>${b.n ? ` <span class="note">(CC/${t('others')}: ${b.n})</span>` : ''}</div></div>`;
+}
+
+function coSum(c, co){ return (co || []).reduce((a, k) => a + (+c[k] || 0), 0); }
+function coMinimal(c, co){ const s = coSum(c, co); return s >= 176 && co.every(k => s - (+c[k] || 0) < 176); }
+function coalBar(c, co, label){
+  const s = coSum(c, co), ok = s >= 176;
+  const segs = (co || []).map(k => `<i style="width:${(+c[k] || 0) / 350 * 100}%;background:${P[k].c}"></i>`).join('');
+  return `<div class="blocks"><div class="bwrap"><div class="bbar">${segs}</div><div class="bmark" style="left:calc(${176 / 350 * 100}% - 1px)"></div></div>
+    <div class="gov">${label}: <b style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${s} ${ok ? '✅' : '❌'}</b> <span class="note">/ 176${ok && !coMinimal(c, co) ? ' · ' + t('co_spare') : ''}</span></div></div>`;
+}
+function circSelect(tg, key, val){ return `<select class="txt csel" data-t="${tg}" data-k="${key}"><option value="">${t('choose')}</option>${CIRCS.map(n => `<option ${n === val ? 'selected' : ''}>${n}</option>`).join('')}</select>`; }
+
+/* ========= FORM ========= */
+function stepper(tg, path, v){ return `<div class="step"><button class="mi" data-t="${tg}" data-p="${path}">−</button><input class="num" inputmode="numeric" data-t="${tg}" data-p="${path}" value="${v || 0}"><button class="pl" data-t="${tg}" data-p="${path}">+</button></div>`; }
+function congHTML(tg, obj, joker){
+  return `<div class="card"><h2>🏛️ ${t('s_cong')}<span class="counter" id="${tg}-cc"></span></h2>${tg === 'me' ? `<div class="help">${t('cong_help')}</div>` : ''}
+  <div id="${tg}-hemi"></div><div id="${tg}-bloc"></div>
+  ${CONG.map(k => `<div class="prow"><span class="dot" style="background:${P[k].c}"></span><span class="pn">${pname(k)}</span>${joker ? `<button class="joker ${obj.j === k ? 'on' : ''}" data-j="${k}">🃏</button>` : ''}${stepper(tg, 'c.' + k, obj.c[k])}</div>`).join('')}</div>`;
+}
+function caProvHTML(tg, cak, arr){
+  const ca = CA(cak);
+  return ca.p.map((p, i) => `<div class="prov"><h3>${p[0]} <span class="note">· ${p[1]}</span><span class="counter" id="${tg}-${cak}-${i}"></span></h3>
+    ${provParties(ca, i).map(k => `<div class="prow"><span class="dot" style="background:${P[k].c}"></span><span class="pn">${caLabel(ca, k)}</span>${stepper(tg, `a.${cak}.${i}.${k}`, arr[i][k])}</div>`).join('')}</div>`).join('');
+}
+function target(tg){ return tg === 'me' ? pred : admin.res; }
+// rutas: c.PP  |  a.gal.0.PP  (en "me" a.gal apunta a pred.a)
+function ref(tg, path){
+  const o = target(tg), ks = path.split('.');
+  if (ks[0] === 'c') return {o: o.c, k: ks[1], max: 350};
+  const ca = CA(ks[1]), arr = tg === 'me' ? o.a : o.a[ks[1]];
+  return {o: arr[+ks[2]], k: ks[3], max: ca.p[+ks[2]][1]};
+}
+function refreshSums(tg){
+  const o = target(tg); if (!o) return;
+  const cs = sum(o.c), cc = $(`#${tg}-cc`);
+  if (cc) { cc.textContent = `${cs}/350`; cc.className = 'counter ' + (cs === 350 ? 'ok' : cs > 350 ? 'over' : ''); }
+  const h = $(`#${tg}-hemi`); if (h) h.innerHTML = hemiSVG(o.c);
+  const bl = $(`#${tg}-bloc`); if (bl) bl.innerHTML = blockBar(o.c, t(tg === 'me' ? 'your_gov' : 'real_gov'));
+  const cb = $('#me-coal'); if (cb && tg === 'me') cb.innerHTML = pred.co.length ? coalBar(pred.c, pred.co, t('co_sum')) : '';
+  const list = tg === 'me' ? [[pred.ca, pred.a]] : Object.entries(o.a);
+  list.forEach(([k, arr]) => CA(k).p.forEach((p, i) => { const el = $(`#${tg}-${k}-${i}`); if (!el) return; const s = sum(arr[i]); el.textContent = `${s}/${p[1]}`; el.className = 'counter ' + (s === p[1] ? 'ok' : s > p[1] ? 'over' : ''); }));
+  if (tg === 'me') renderSaveBar();
+}
+function changed(tg){ if (tg === 'me') saveDraft(); refreshSums(tg); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const lock = () => isClosed();
+  if (b.matches('.mi,.pl')) {
+    const tg = b.dataset.t; if (tg === 'me' && lock()) return;
+    const r = ref(tg, b.dataset.p);
+    r.o[r.k] = Math.max(0, Math.min(r.max, (+r.o[r.k] || 0) + (b.matches('.pl') ? 1 : -1)));
+    b.parentNode.querySelector('input').value = r.o[r.k]; changed(tg);
+  } else if (b.dataset.j) {
+    if (lock()) return;
+    pred.j = pred.j === b.dataset.j ? null : b.dataset.j;
+    document.querySelectorAll('.joker').forEach(x => x.classList.toggle('on', x.dataset.j === pred.j)); changed('me');
+  } else if (b.dataset.mq) {
+    if (lock()) return;
+    const k = b.dataset.v, i = pred.co.indexOf(k);
+    if (i >= 0) pred.co.splice(i, 1); else pred.co.push(k);
+    b.classList.toggle('on', i < 0); changed('me');
+  } else if (b.dataset.q) {
+    const tg = b.dataset.t || 'me'; if (tg === 'me' && lock()) return;
+    target(tg)[b.dataset.q] = b.dataset.v;
+    b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); changed(tg);
+  } else if (b.dataset.emo) {
+    emoji = b.dataset.emo; saveDraft(); closeModal(); renderMine();
+  } else if (b.id === 'emobtn') {
+    if (lock()) return;
+    openModal(`<h2>${t('pick_t')}<button class="x" onclick="closeModal()">✕</button></h2><div class="emogrid">${EMOJIS.map(x => `<button data-emo="${x}" class="${x === emoji ? 'on' : ''}">${x}</button>`).join('')}</div>`);
+  }
+});
+document.addEventListener('input', e => {
+  const i = e.target;
+  if (i.matches('input.num')) { const r = ref(i.dataset.t, i.dataset.p); let v = parseInt(i.value, 10); if (isNaN(v)) v = 0; r.o[r.k] = Math.max(0, Math.min(r.max, v)); changed(i.dataset.t); }
+  else if (i.matches('input.nin')) { target(i.dataset.t)[i.dataset.n] = i.value.trim(); changed(i.dataset.t); }
+  else if (i.id === 'nome') { nome = i.value; changed('me'); }
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('select.csel')) { target(e.target.dataset.t)[e.target.dataset.k] = e.target.value; changed(e.target.dataset.t); return; }
+  if (e.target.id === 'casel') { pred.ca = e.target.value; pred.a = emptyCA(pred.ca); saveDraft(); $('#caprov').innerHTML = caProvHTML('me', pred.ca, pred.a); refreshSums('me'); }
+});
+document.addEventListener('focusin', e => { if (e.target.matches('input.num')) e.target.select(); });
+
+/* ========= MINE ========= */
+function missing(){
+  const m = [];
+  if (!nome.trim() || !emoji) m.push(t('m_name'));
+  if (sum(pred.c) !== 350) m.push(t('m_cong'));
+  if (CA(pred.ca).p.some((p, i) => sum(pred.a[i]) !== p[1])) m.push(t('m_ca'));
+  if (!pred.mv || !pred.co.length || !pred.caro || !pred.minp || !pred.maxp) m.push(t('m_q'));
+  const pv = num(pred.part); if (isNaN(pv) || pv < 20 || pv > 100) m.push(t('m_num'));
+  return m;
+}
+function renderSaveBar(){
+  const bar = $('#savebar');
+  if (tab !== 'mine' || isClosed()) { bar.style.display = 'none'; return; }
+  bar.style.display = '';
+  const m = missing();
+  $('#miss').textContent = m.length ? `${t('missing')}: ${m.join(' · ')}` : '';
+  $('#savebtn').textContent = me ? t('update') : t('save');
+  $('#savebtn').disabled = m.length > 0;
+}
+function avancesHTML(){
+  const r = state.resultados || {}, a14 = num(r.av14), a18 = num(r.av18);
+  if (isNaN(a14) && isNaN(a18)) return '';
+  return `📊 ${t('av')}: <b>14:00</b> ${fmt(a14)} % · <b>18:00</b> ${fmt(a18)} %`;
+}
+function renderAvances(){ const el = $('#avances'); if (el) el.innerHTML = avancesHTML(); }
+function chipsHTML(tg, key, opts, val){ return `<div class="chips">${opts.map(v => `<button data-t="${tg}" data-q="${key}" data-v="${v}" class="${val === v ? 'on' : ''}">${optLabel(v)}</button>`).join('')}</div>`; }
+function renderMine(){
+  renderMine.done = true; renderMine.closed = isClosed();
+  const ro = isClosed();
+  if (ro && !me) { $('#main').innerHTML = `<div class="card"><p class="banner">${t('noentry')}</p></div>`; renderSaveBar(); return; }
+  $('#main').innerHTML = `<div class="${ro ? 'ro' : ''}">${ro ? `<div class="banner">🔒 ${t('readonly')}</div>` : ''}
+  <div class="card"><h2>🙋 ${t('s_you')}</h2>
+   <input class="txt" id="nome" maxlength="24" placeholder="${t('name_ph')}" value="${esc(nome)}" style="margin-top:10px">
+   <button class="emobtn" id="emobtn"><span class="e">${emoji || '❔'}</span><span>${t('pick')}</span></button></div>
+  ${congHTML('me', pred, true)}
+  <div class="card"><h2>📍 ${t('s_ca')}</h2><div class="help">${t('ca_help')} ${t('ca_strict')}</div>
+   <select class="txt" id="casel">${CCAA.map(c => `<option value="${c.k}" ${c.k === pred.ca ? 'selected' : ''}>${c.n} · ${caSeats(c)}</option>`).join('')}</select>
+   <div id="caprov">${caProvHTML('me', pred.ca, pred.a)}</div></div>
+  <div class="card"><h2>⚡ ${t('s_q')}</h2>
+   <div class="q"><p>🥇 ${t('mv_q')}</p>${chipsHTML('me', 'mv', PARTY_OPTS, pred.mv)}</div>
+   <div class="q"><p>🤝 ${t('co_q')}</p><div class="chips">${PARTY_OPTS.map(v => `<button data-mq="co" data-v="${v}" class="${pred.co.includes(v) ? 'on' : ''}">${pname(v)}</button>`).join('')}</div><div id="me-coal"></div></div>
+   <div class="q"><p>💸 ${t('caro_q')}</p>${chipsHTML('me', 'caro', PARTY_OPTS, pred.caro)}</div>
+   <div class="q"><p>😴 ${t('minp_q')}</p>${circSelect('me', 'minp', pred.minp)}</div>
+   <div class="q"><p>🔥 ${t('maxp_q')}</p>${circSelect('me', 'maxp', pred.maxp)}</div></div>
+  <div class="card"><h2>🎯 ${t('s_part')}</h2><div class="help">${t('part_help')}</div>
+   <div class="note" id="avances">${avancesHTML()}</div>
+   <div class="nrow"><label>${t('sec_part')} (%)</label><input class="txt nin" inputmode="decimal" placeholder="00,00" data-t="me" data-n="part" value="${esc(pred.part)}"></div></div>
+  <div style="text-align:center"><button class="small" id="sharebtn">📤 ${t('share')}</button></div></div>`;
+  refreshSums('me');
+  $('#sharebtn').onclick = share;
+}
+async function share(){
+  const url = location.href.split('#')[0].split('?')[0];
+  if (navigator.share) { try { await navigator.share({title:'Porra 29N', text:t('share_text'), url}); } catch {} }
+  else { try { await navigator.clipboard.writeText(url); toast(t('copied')); } catch {} }
+}
+$('#savebtn').onclick = async () => {
+  const b = $('#savebtn'); b.disabled = true;
+  const clean = JSON.parse(JSON.stringify(pred)); clean.part = num(clean.part).toFixed(2);
+  try {
+    const r = await rpc('porra_gardar', {p_id: me ? me.id : null, p_token: me ? me.token : null, p_nome: nome.trim(), p_emoji: emoji, p_pred: clean});
+    me = r; localStorage.setItem('porra_me', JSON.stringify(me)); pred = clean; saveDraft();
+    toast('✅ ' + t('saved')); confetti(); renderMine(); refresh();
+  } catch (e) {
+    const m = String(e.message);
+    toast('⚠️ ' + (m.includes('NOME_USADO') ? t('err_name') : m.includes('PECHADA') ? t('err_closed') : t('err_net')));
+    if (m.includes('NON_AUTORIZADO')) { me = null; localStorage.removeItem('porra_me'); }
+  }
+  renderSaveBar();
+};
+
+/* ========= SCORING ========= */
+// Congreso: 10 − erro (mín. 0) +5 se exacto · comodín ×2
+const CPTS = d => Math.max(0, 10 - d) + (d === 0 ? 5 : 0);
+const CA_MAX = 60;
+function hasCong(res){ return !!res && sum(res.c) > 0; }
+function hasResults(res){ return !!res && (hasCong(res) || !!res.mv || !!res.caro || !!res.minp || !!res.maxp || !isNaN(num(res.part)) || Object.values(res.a || {}).some(arr => arr.some(o => sum(o) > 0))); }
+function scoreOne(p, res){
+  const s = {c:0, ca:0, q:0, part:0, nailed:false, pleno:false, d:{c:{}, ca:null, mv:null, gov:null, part:null}};
+  if (hasCong(res)) {
+    CONG.forEach(k => { const d = Math.abs((+p.c[k] || 0) - (+res.c[k] || 0)); const pts = CPTS(d) * (p.j === k ? 2 : 1); s.c += pts; s.d.c[k] = pts; });
+    s.d.co = p.co.length && coSum(res.c, p.co) >= 176 ? (coMinimal(res.c, p.co) ? 30 : 15) : 0; s.q += s.d.co;
+  }
+  if (res.mv) { s.d.mv = p.mv === res.mv ? 20 : 0; s.q += s.d.mv; }
+  if (res.caro) { s.d.caro = p.caro === res.caro ? 15 : 0; s.q += s.d.caro; }
+  if (res.minp) { s.d.minp = p.minp === res.minp ? 15 : 0; s.q += s.d.minp; }
+  if (res.maxp) { s.d.maxp = p.maxp === res.maxp ? 15 : 0; s.q += s.d.maxp; }
+  const rca = res.a && res.a[p.ca];
+  if (rca) {
+    const ca = CA(p.ca); let placed = 0, S = 0, exact = 0, done = 0;
+    ca.p.forEach((pr, i) => {
+      if (!rca[i] || sum(rca[i]) === 0) return;
+      done++; S += pr[1]; let ok = true;
+      provParties(ca, i).forEach(k => { const a = +((p.a[i] || {})[k]) || 0, b = +rca[i][k] || 0; placed += Math.min(a, b); if (a !== b) ok = false; });
+      if (ok) exact++;
+    });
+    if (S > 0) { s.ca = 50 * placed / S; if (done === ca.p.length && exact === done) { s.ca += 10; s.pleno = true; } s.d.ca = s.ca; }
+  }
+  const rp = num(res.part), pp = num(p.part);
+  if (!isNaN(rp) && !isNaN(pp)) { const err = Math.abs(pp - rp); s.part = Math.max(0, 50 - 10 * err); if (err < 0.005) { s.part += 10; s.nailed = true; } s.d.part = s.part; s.tb = err; } else s.tb = 99;
+  s.total = Math.round((s.c + s.ca + s.q + s.part) * 10) / 10;
+  return s;
+}
+function scoreAll(list, res){
+  const S = list.filter(e => e.prediccion).map(e => Object.assign(scoreOne(fixPred(e.prediccion), res), {e, p: fixPred(e.prediccion)}));
+  S.sort((a, b) => b.total - a.total || a.tb - b.tb || a.e.nome.localeCompare(b.e.nome));
+  return S;
+}
+function averagePred(list){
+  const ps = list.filter(e => e.prediccion).map(e => fixPred(e.prediccion)); if (!ps.length) return null;
+  const raw = CONG.map(k => ({k, v: ps.reduce((a, p) => a + (+p.c[k] || 0), 0) / ps.length}));
+  const out = {}; raw.forEach(x => out[x.k] = Math.floor(x.v));
+  let rest = 350 - sum(out); raw.sort((a, b) => (b.v % 1) - (a.v % 1)).forEach(x => { if (rest > 0) { out[x.k]++; rest--; } });
+  const parts = ps.map(p => num(p.part)).filter(x => !isNaN(x));
+  return {c: out, part: parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : NaN};
+}
+
+/* ========= RANKING ========= */
+const SEGC = {c:'#1d84ce', ca:'#7cc4ec', q:'#ffd23f', part:'#c2187a'};
+function renderRank(){
+  const res = state.resultados, closed = isClosed(), live = closed && hasResults(res);
+  if (!entries.length) { $('#main').innerHTML = `<div class="card"><p>${t('nobody')}</p><button class="small" id="sharebtn">📤 ${t('share')}</button></div>`; $('#sharebtn').onclick = share; return; }
+  let h = '';
+  const firstRects = {}; document.querySelectorAll('.rrow').forEach(el => firstRects[el.dataset.id] = el.getBoundingClientRect().top);
+  if (!live) {
+    h += `<div class="banner">${closed ? '⏳ ' + t('waiting') : '🤫 ' + t('hidden')} · ${entries.length} ${t('players')}</div>`;
+    if (closed) { const a = averagePred(entries); if (a) h += `<div class="card"><h2>🧠 ${t('avg')}</h2>${hemiSVG(a.c)}${blockBar(a.c, t('your_gov'))}<div class="legend">${CONG.filter(k => a.c[k] > 0).map(k => `<span><i style="background:${P[k].c}"></i>${pname(k)} ${a.c[k]}</span>`).join('')}</div><p class="note">${t('sec_part')}: <b>${fmt(a.part)} %</b></p></div>`; }
+    h += `<ul class="rank">` + entries.map((e, i) => {
+      const ca = e.prediccion ? CA(e.prediccion.ca).n : '';
+      return `<li class="rrow ${me && me.id === e.id ? 'me' : ''}" data-id="${e.id}"><div class="rpos">${i + 1}</div><div class="remo">${esc(e.emoji)}</div>
+        <div class="rmid"><div class="rname">${esc(e.nome)}</div><div class="rtags">✅ ${t('ready')}${ca ? ' · 📍 ' + ca : ''}</div></div><div class="rpts">0<small>${t('pts')}</small></div></li>`;
+    }).join('') + `</ul><div style="text-align:center"><button class="small" id="sharebtn">📤 ${t('share')}</button></div>`;
+    $('#main').innerHTML = h; $('#sharebtn').onclick = share;
+    document.querySelectorAll('.rrow').forEach(el => { const e = entries.find(x => x.id === el.dataset.id); if (e && e.prediccion) el.onclick = () => detail(Object.assign(scoreOne(fixPred(e.prediccion), {}), {e, p: fixPred(e.prediccion)})); });
+    return;
+  }
+  const S = scoreAll(entries, res);
+  const pos = {}; S.forEach((s, i) => pos[s.e.id] = i);
+  S.forEach((s, i) => { const pv = prevPos[s.e.id]; if (pv != null && pv !== i) moves[s.e.id] = {d: pv - i, until: Date.now() + 60000}; });
+  prevPos = pos;
+  const maxT = Math.max(1, ...S.map(s => s.total));
+  if (hasCong(res)) h += `<div class="card" style="padding:10px">${hemiSVG(res.c)}${blockBar(res.c, t('real_gov'))}<div class="legend">${CONG.filter(k => res.c[k] > 0).map(k => `<span><i style="background:${P[k].c}"></i>${pname(k)} ${res.c[k]}</span>`).join('')}</div></div>`;
+  h += `<div class="legend"><span><i style="background:${SEGC.c}"></i>${t('sec_cong')}</span><span><i style="background:${SEGC.ca}"></i>${t('sec_ca')}</span><span><i style="background:${SEGC.q}"></i>${t('sec_q')}</span><span><i style="background:${SEGC.part}"></i>${t('sec_part')}</span></div>`;
+  h += `<ul class="rank">` + S.map((s, i) => {
+    const mv = moves[s.e.id] && moves[s.e.id].until > Date.now() ? moves[s.e.id].d : 0;
+    const tags = []; if (i === 0) tags.push('👑 ' + t('leader')); if (S.length > 2 && i === S.length - 1) tags.push('🏮 ' + t('last'));
+    if (s.nailed) tags.push('🎯 ' + t('nailed')); if (s.pleno) tags.push('🏆 ' + t('pleno'));
+    tags.push('📍 ' + CA(s.p.ca).n); if (s.p.j) tags.push('🃏 ' + pname(s.p.j));
+    const w = x => (x / maxT * 100).toFixed(1) + '%';
+    return `<li class="rrow ${me && me.id === s.e.id ? 'me' : ''}" data-id="${s.e.id}">
+      <div class="rpos">${i < 3 ? ['🥇','🥈','🥉'][i] : i + 1}</div><div class="remo">${esc(s.e.emoji)}</div>
+      <div class="rmid"><div class="rname">${esc(s.e.nome)} ${mv ? `<span class="mv ${mv > 0 ? 'up' : 'dn'}">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</span>` : ''}</div>
+        <div class="rbar"><i style="width:${w(s.c)};background:${SEGC.c}"></i><i style="width:${w(s.ca)};background:${SEGC.ca}"></i><i style="width:${w(s.q)};background:${SEGC.q}"></i><i style="width:${w(s.part)};background:${SEGC.part}"></i></div>
+        <div class="rtags">${tags.join(' · ')}</div></div>
+      <div class="rpts">${fmtP(s.total)}<small>${t('pts')}</small></div></li>`;
+  }).join('') + `</ul><p class="help" style="text-align:center">${t('editme')}</p>`;
+  $('#main').innerHTML = h;
+  document.querySelectorAll('.rrow').forEach(el => {
+    el.onclick = () => detail(S.find(s => s.e.id === el.dataset.id));
+    const f = firstRects[el.dataset.id]; if (f != null) { const d = f - el.getBoundingClientRect().top; if (d) { el.style.transition = 'none'; el.style.transform = `translateY(${d}px)`; requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; el.style.transform = ''; })); } }
+  });
+}
+function detail(s){
+  const p = s.p, res = state.resultados || {}, live = isClosed() && hasResults(res), ca = CA(p.ca), rca = (res.a || {})[p.ca];
+  const v = x => x == null ? '' : fmtP(x);
+  let h = `<h2>${esc(s.e.emoji)} ${esc(s.e.nome)} ${live ? `<span style="color:var(--acc)">${fmtP(s.total)}</span>` : ''}<button class="x" onclick="closeModal()">✕</button></h2>`;
+  h += `<div class="sec">🏛️ ${t('sec_cong')}${live ? ' · ' + v(s.c) : ''}</div>${blockBar(p.c, t('your_gov'))}<table class="det"><tr><th></th><th class="c">${t('bet')}</th><th class="c">${t('real')}</th><th class="c">${t('pts')}</th></tr>` +
+    CONG.map(k => `<tr><td><span class="dot" style="background:${P[k].c}"></span> ${pname(k)}${p.j === k ? ' 🃏' : ''}</td><td class="c">${p.c[k] || 0}</td><td class="c">${hasCong(res) ? (res.c[k] || 0) : '—'}</td><td class="c ${s.d.c[k] ? 'g' : ''}">${s.d.c[k] ?? ''}</td></tr>`).join('') + `</table>`;
+  h += `<div class="sec">📍 ${ca.n}${s.d.ca != null ? ' · ' + v(s.ca) : ''}</div>` + ca.p.map((pr, i) => `<table class="det"><tr><th>${pr[0]}</th><th class="c">${t('bet')}</th><th class="c">${t('real')}</th></tr>` +
+    provParties(ca, i).map(k => { const rv = rca && rca[i] && sum(rca[i]) > 0 ? (+rca[i][k] || 0) : null; const pv = +p.a[i][k] || 0; return `<tr><td>${caLabel(ca, k)}</td><td class="c">${pv}</td><td class="c ${rv === pv ? 'g' : ''}">${rv ?? '—'}</td></tr>`; }).join('') + `</table>`).join('');
+  const row = (q, a, b, pts) => `<tr><td>${q}</td><td class="c">${a || '—'}</td><td class="c">${b || '—'}</td><td class="c g">${pts ? '+' + pts : ''}</td></tr>`;
+  h += `<div class="sec">⚡ ${t('sec_q')}${live ? ' · ' + v(s.q) : ''}</div>${p.co.length ? coalBar(hasCong(res) ? res.c : p.c, p.co, t(hasCong(res) ? 'real_gov' : 'co_sum')) : ''}<table class="det">
+    ${row(t('mv_q'), p.mv && pname(p.mv), res.mv && pname(res.mv), s.d.mv)}
+    ${row(t('co_q'), p.co.map(pname).join(' + '), hasCong(res) ? coSum(res.c, p.co) + ' / 176' : '', s.d.co)}
+    ${row(t('caro_q'), p.caro && pname(p.caro), res.caro && pname(res.caro), s.d.caro)}
+    ${row(t('minp_q'), p.minp, res.minp, s.d.minp)}
+    ${row(t('maxp_q'), p.maxp, res.maxp, s.d.maxp)}</table>`;
+  h += `<div class="sec">🎯 ${t('sec_part')}${s.d.part != null ? ' · ' + v(s.part) : ''}</div><table class="det"><tr><td>%</td><td class="c">${fmt(num(p.part))}</td><td class="c">${fmt(num(res.part))}</td></tr></table>`;
+  openModal(h);
+}
+function openModal(h){ $('#sheet').innerHTML = h; $('#modal').classList.add('open'); }
+function closeModal(){ $('#modal').classList.remove('open'); }
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+
+/* ========= RULES ========= */
+function renderRules(){
+  $('#main').innerHTML = `<div class="card rules"><h2>📏 ${t('r_title')}</h2><ul>${['r1','r2','r3','r4','r5','r6'].map(k => `<li>${t(k).replace('{h}', hora())}</li>`).join('')}</ul>
+  <p class="help">${t('max')}: ${t('sec_cong')} ${CONG.length * 15 + 15} · ${t('sec_ca')} ${CA_MAX} · ${t('sec_q')} 95 · ${t('sec_part')} 60</p></div>`;
+}
+
+/* ========= ADMIN ========= */
+$('#adminbtn').onclick = () => {
+  if (admin.pin) return adminPanel();
+  openModal(`<h2>⚙️ ${t('admin')}<button class="x" onclick="closeModal()">✕</button></h2><div class="row" style="margin-top:14px"><input class="txt" id="pin" type="password" inputmode="numeric" placeholder="PIN"><button class="small" id="pinok">${t('enter')}</button></div>`);
+  $('#pinok').onclick = async () => { const pin = $('#pin').value.trim(); try { await rpc('porra_admin', {p_pin: pin}); admin.pin = pin; sessionStorage.setItem('porra_pin', pin); adminPanel(); } catch { toast('⚠️ ' + t('pin_bad')); } };
+};
+function adminPanel(){
+  const r = state.resultados || {};
+  const used = [...new Set(entries.filter(e => e.prediccion).map(e => fixPred(e.prediccion).ca))];
+  if (!used.length) used.push('gal');
+  admin.res = {c: Object.assign(emptyC(), pick(r.c, CONG)), mv: r.mv || null, caro: r.caro || null, minp: r.minp || '', maxp: r.maxp || '', part: r.part ?? '', esc: r.esc ?? '', av14: r.av14 ?? '', av18: r.av18 ?? '', a: {}};
+  used.forEach(k => { admin.res.a[k] = emptyCA(k); ((r.a || {})[k] || []).forEach((o, i) => admin.res.a[k][i] && Object.assign(admin.res.a[k][i], pick(o, Object.keys(admin.res.a[k][i])))); });
+  const pk = new Date(state.peche), locd = new Date(pk.getTime() - pk.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  const nin = (k, l) => `<div class="nrow"><label>${l}</label><input class="txt nin" inputmode="decimal" data-t="ad" data-n="${k}" value="${esc(admin.res[k])}"></div>`;
+  openModal(`<h2>⚙️ ${t('admin')}<button class="x" onclick="closeModal()">✕</button></h2>
+   <div class="card"><div class="nrow"><label>${t('state')}</label><select class="sel" id="aest">${['aberta','directo','final'].map(s => `<option value="${s}" ${state.estado === s ? 'selected' : ''}>${t('st_' + s)}</option>`).join('')}</select></div>
+   ${nin('esc', '% ' + t('counted'))}${nin('av14', t('av') + ' 14:00')}${nin('av18', t('av') + ' 18:00')}${nin('part', t('sec_part') + ' (%)')}
+   <div class="q"><p>${t('mv_q')}</p>${chipsHTML('ad', 'mv', PARTY_OPTS, admin.res.mv)}</div>
+   <div class="q"><p>${t('caro_q')}</p>${chipsHTML('ad', 'caro', PARTY_OPTS, admin.res.caro)}</div>
+   <div class="q"><p>${t('minp_q')}</p>${circSelect('ad', 'minp', admin.res.minp)}</div>
+   <div class="q"><p>${t('maxp_q')}</p>${circSelect('ad', 'maxp', admin.res.maxp)}</div></div>
+   ${congHTML('ad', admin.res, false)}
+   <div class="card"><h2>📍 ${t('ca_used')}</h2>${used.map(k => `<div class="sec">${CA(k).n}</div>${caProvHTML('ad', k, admin.res.a[k])}`).join('')}</div>
+   <button class="big" id="apub">📡 ${t('publish')}</button>
+   <div class="card"><div class="sec">${t('deadline')}</div><div class="row"><input class="sel" type="datetime-local" id="apeche" value="${locd}"><button class="small" id="apechebtn">${t('savedl')}</button></div></div>
+   <div class="card">${entries.map(e => `<div class="prow"><span class="pn">${esc(e.emoji)} ${esc(e.nome)}</span><button class="small adel" data-id="${e.id}">🗑 ${t('del')}</button></div>`).join('')}</div>`);
+  refreshSums('ad');
+  $('#apub').onclick = async () => {
+    const res = JSON.parse(JSON.stringify(admin.res));
+    ['part','esc','av14','av18'].forEach(k => { const v = num(res[k]); res[k] = isNaN(v) ? '' : v.toFixed(2); });
+    try { await rpc('porra_admin', {p_pin: admin.pin, p_resultados: res, p_estado: $('#aest').value}); toast('📡 ' + t('published')); closeModal(); refresh(); }
+    catch (e) { toast('⚠️ ' + (String(e.message).includes('PIN') ? t('pin_bad') : t('err_net'))); }
+  };
+  $('#apechebtn').onclick = async () => { try { await rpc('porra_admin', {p_pin: admin.pin, p_peche: new Date($('#apeche').value).toISOString()}); toast('✅ ' + hora()); refresh(); } catch { toast('⚠️ ' + t('err_net')); } };
+  document.querySelectorAll('.adel').forEach(b => b.onclick = async () => {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = t('sure'); return; }
+    try { await rpc('porra_admin', {p_pin: admin.pin, p_borrar: b.dataset.id}); b.closest('.prow').remove(); refresh(); } catch { toast('⚠️'); }
+  });
+}
+
+/* ========= SHELL ========= */
+function renderTicker(){
+  const ms = new Date(state.peche).getTime() - now(), res = state.resultados;
+  let left;
+  if (state.estado === 'final') left = `<span class="pill">${t('final')}</span>`;
+  else if (state.estado === 'directo') left = `<span class="pill live">● ${t('live')}</span>`;
+  else left = `<span class="pill">${ms > 0 ? t('open') : '🔒'}</span>`;
+  if (ms > 0) { const s = Math.floor(ms / 1000); left += ` <span style="color:var(--mut)">${t('closes_in')}</span> <b>${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}</b> <span class="note">(${hora()})</span>`; }
+  else if (state.estado === 'aberta') left += ` <b>${t('closed')}</b>`;
+  const right = res && state.estado !== 'aberta' && !isNaN(num(res.esc)) ? `<b style="font-size:18px">${fmt(num(res.esc))} %</b><br>${t('counted')}` : `${entries.length} ${t('players')}`;
+  $('#ticker').innerHTML = left + `<div class="r">${right}</div>`;
+  if (renderTicker.wasOpen && ms <= 0) { if (tab === 'mine') renderMine(); else if (tab === 'rank') renderRank(); renderSaveBar(); }
+  renderTicker.wasOpen = ms > 0;
+}
+function renderNav(){
+  $('#nav').innerHTML = ['mine','rank','rules'].map(k => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${t('tab_' + k)}</button>`).join('');
+  $('#nav').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.tab; localStorage.setItem('porra_tab', tab); renderAll(); window.scrollTo({top:0}); });
+}
+function renderFlags(){
+  const others = Object.keys(FLAGS).filter(k => k !== lang);
+  $('#flags').innerHTML = `<button class="flagbtn" id="curflag">${FLAGS[lang]}</button><div class="flaglist">${others.map(k => `<button class="flagbtn" data-lang="${k}">${FLAGS[k]}</button>`).join('')}</div>`;
+  $('#curflag').onclick = e => { e.stopPropagation(); $('#flags').classList.toggle('open'); };
+  $('#flags').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('porra_lang', lang); document.documentElement.lang = lang; renderAll(); });
+}
+document.addEventListener('click', e => { if (!e.target.closest('#flags')) $('#flags').classList.remove('open'); });
+function renderAll(){
+  $('#sub').textContent = t('sub');
+  renderFlags(); renderNav(); renderTicker();
+  if (tab === 'mine') renderMine(); else if (tab === 'rank') renderRank(); else renderRules();
+  renderSaveBar();
+}
+function confetti(){
+  const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:70'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  const x = c.getContext('2d'), cols = Object.values(P).map(p => p.c), bits = Array.from({length: 120}, () => ({x: innerWidth / 2, y: innerHeight * .7, vx: (Math.random() - .5) * 14, vy: -Math.random() * 16 - 6, r: Math.random() * 6 + 3, c: cols[Math.floor(Math.random() * cols.length)]}));
+  let f = 0; (function step(){ x.clearRect(0, 0, c.width, c.height); bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .5; x.fillStyle = b.c; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 7); x.fill(); }); if (++f < 90) requestAnimationFrame(step); else c.remove(); })();
+}
+
+document.documentElement.lang = lang;
+renderAll(); refresh();
+setInterval(renderTicker, 1000);
+setInterval(() => { if (!document.hidden) refresh(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+</script>
+</body>
+</html>
