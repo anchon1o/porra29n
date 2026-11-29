@@ -119,9 +119,40 @@ footer button{border:0;background:none;color:var(--mut);font-size:18px}
 .small{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:8px 12px;font-weight:700}
 .ro .step button,.ro .joker,.ro .chips button,.ro .emobtn,.ro select{pointer-events:none}
 .ro input{pointer-events:none;opacity:.85}
+
+.intro{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));text-align:center;overflow:hidden;
+ background:radial-gradient(900px 500px at 50% 10%,#2b46a3 0%,transparent 65%),radial-gradient(700px 400px at 50% 110%,#5a1a6e 0%,transparent 70%),#0b1430;transition:opacity .45s,transform .45s}
+.intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.intro .ihemi{width:min(92vw,440px);display:block;margin:0 auto -6px}
+.intro .ihemi circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.intro .ititle{font-family:'Barlow Condensed';font-weight:800;font-size:clamp(64px,22vw,120px);line-height:.85;text-transform:uppercase;letter-spacing:.01em;margin:0;text-shadow:0 6px 30px #0008}
+.intro .ititle span{color:var(--acc);display:block;font-size:1.25em}
+.intro .isub{font-weight:700;color:#cfd8ff;font-size:13px;letter-spacing:.05em;margin:10px 0 4px}
+.intro .itag{font-family:'Barlow Condensed';font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:6px 0 18px}
+.intro .itag b{color:var(--acc)}
+.intro .ilangs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(92vw,420px)}
+.intro .ilangs button{display:flex;align-items:center;gap:10px;justify-content:center;border:2px solid #ffffff26;background:#ffffff12;backdrop-filter:blur(4px);border-radius:16px;padding:14px 10px;font-family:'Barlow Condensed';font-weight:800;font-size:22px;letter-spacing:.04em;color:#fff}
+.intro .ilangs button:active{background:var(--acc);color:#111;border-color:var(--acc)}
+.intro .ilangs svg{width:34px;height:23px;border-radius:3px;box-shadow:0 0 0 1px #0006;flex:none}
+.intro .ipick{font-size:13px;color:var(--mut);margin-bottom:10px;letter-spacing:.03em}
+.intro .istats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.intro .istats span{background:#0007;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px}
+.intro .istats b{font-family:'Barlow Condensed';font-size:19px;color:var(--acc)}
+.intro .iurl{margin-top:16px;font-family:'Barlow Condensed';font-weight:800;font-size:18px;letter-spacing:.06em;color:#fff;opacity:.85}
 </style>
 </head>
 <body>
+<div class="intro" id="intro">
+  <div id="ihemi"></div>
+  <h1 class="ititle">Porra<span>29N</span></h1>
+  <div class="isub">Eleccións xerais · Elecciones generales · Eleccions generals · Hauteskunde orokorrak</div>
+  <div class="itag">Congreso · <b>a túa comunidade</b> · participación</div>
+  <div class="ipick">Escolle idioma · Elige idioma · Tria idioma · Aukeratu hizkuntza</div>
+  <div class="ilangs" id="ilangs"></div>
+  <div class="istats"><span>⏱ <b id="icount">—</b></span><span>👥 <b id="iplayers">0</b></span></div>
+  <div class="iurl">porra29n.vercel.app</div>
+</div>
 <div class="wrap">
   <header>
     <div class="logo">Porra <span>29N</span><small id="sub"></small></div>
@@ -726,9 +757,33 @@ function confetti(){
   let f = 0; (function step(){ x.clearRect(0, 0, c.width, c.height); bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .5; x.fillStyle = b.c; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 7); x.fill(); }); if (++f < 90) requestAnimationFrame(step); else c.remove(); })();
 }
 
+
+/* ========= PORTADA ========= */
+const LANGNAMES = {gl:'Galego', es:'Castellano', ca:'Català', eu:'Euskara'};
+function renderIntro(){
+  const el = $('#intro'); if (!el) return;
+  const want = !localStorage.getItem('porra_entered') || /portada/.test(location.search);
+  if (!want) { el.remove(); return; }
+  const cols = ['#3f58b0','#7cc4ec','#eef2ff','#ffd23f'];
+  const n = HEMI_POS.length;
+  $('#ihemi').innerHTML = `<svg class="ihemi" viewBox="-1.06 -1.06 2.12 1.08">${HEMI_POS.map((p, i) => { const r = Math.hypot(p.x, p.y); const c = cols[Math.min(3, Math.floor((r - 0.36) / 0.64 * 4))]; return `<circle cx="${p.x.toFixed(3)}" cy="${p.y.toFixed(3)}" r="0.028" fill="${c}" style="animation-delay:${(i / n * 1.4).toFixed(2)}s"/>`; }).join('')}</svg>`;
+  $('#ilangs').innerHTML = ['gl','es','ca','eu'].map(k => `<button data-il="${k}">${FLAGS[k]}${LANGNAMES[k]}</button>`).join('');
+  $('#ilangs').querySelectorAll('button').forEach(b => b.onclick = () => {
+    lang = b.dataset.il; localStorage.setItem('porra_lang', lang); localStorage.setItem('porra_entered', '1');
+    document.documentElement.lang = lang; renderAll(); el.classList.add('out'); setTimeout(() => el.remove(), 500);
+  });
+}
+function tickIntro(){
+  const c = $('#icount'); if (!c) return;
+  const ms = new Date(state.peche).getTime() - now();
+  if (ms > 0) { const s = Math.floor(ms / 1000); c.textContent = `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+  else c.textContent = state.estado === 'final' ? '🏁' : '🔴 LIVE';
+  const pl = $('#iplayers'); if (pl) pl.textContent = entries.length;
+}
+
 document.documentElement.lang = lang;
-renderAll(); refresh();
-setInterval(renderTicker, 1000);
+renderAll(); renderIntro(); refresh();
+setInterval(() => { renderTicker(); tickIntro(); }, 1000);
 setInterval(() => { if (!document.hidden) refresh(); }, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 </script>
